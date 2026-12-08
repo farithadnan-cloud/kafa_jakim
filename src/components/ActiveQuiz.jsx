@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, X, XCircle } from 'lucide-react';
-import { getQuizForChapter } from '../data/chaptersHelper';
+import { useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, Shuffle, X, XCircle } from 'lucide-react';
+import { getQuizForChapter, shuffleQuizQuestions } from '../data/chaptersHelper';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -12,14 +12,22 @@ export default function ActiveQuiz({
   onExit,
   onFinish,
 }) {
-  const quiz = getQuizForChapter(year, subjectId, syllabus, chapterIndex);
+  const baseQuiz = getQuizForChapter(year, subjectId, syllabus, chapterIndex);
+  const [attemptSeed, setAttemptSeed] = useState(0);
+
+  const questions = useMemo(() => {
+    if (!baseQuiz?.questions?.length) return [];
+    return shuffleQuizQuestions(baseQuiz.questions);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [year, subjectId, syllabus, chapterIndex, attemptSeed]);
+
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [completed, setCompleted] = useState(false);
 
-  if (!quiz || quiz.questions.length === 0) {
+  if (!baseQuiz || questions.length === 0) {
     return (
       <div className="app-shell" style={{ padding: 20 }}>
         <div className="card">
@@ -32,12 +40,12 @@ export default function ActiveQuiz({
     );
   }
 
-  const total = quiz.questions.length;
+  const total = questions.length;
   const maxXp = total * 10;
   const currentXp = correctCount * 10;
-  const currentQuestion = quiz.questions[index];
+  const currentQuestion = questions[index];
   const isCorrect = selected === currentQuestion.answer;
-  const questionRef = currentQuestion.ref || quiz.ref;
+  const questionRef = currentQuestion.ref || baseQuiz.ref;
 
   const handleCheck = () => {
     if (selected === null || checked) return;
@@ -55,10 +63,10 @@ export default function ActiveQuiz({
     } else {
       const earnedStars = correctCount * 10;
       onFinish({
-        subjectId: quiz.subject.id,
-        subjectName: quiz.subject.shortName,
+        subjectId: baseQuiz.subject.id,
+        subjectName: baseQuiz.subject.shortName,
         syllabus,
-        emoji: quiz.subject.emoji,
+        emoji: baseQuiz.subject.emoji,
         year,
         correct: correctCount,
         total,
@@ -69,6 +77,7 @@ export default function ActiveQuiz({
   };
 
   const handleRestart = () => {
+    setAttemptSeed((s) => s + 1);
     setIndex(0);
     setSelected(null);
     setChecked(false);
@@ -86,10 +95,10 @@ export default function ActiveQuiz({
             {accuracy >= 80 ? 'Mumtaz! Syabas!' : accuracy >= 50 ? 'Bagus! Teruskan Usaha!' : 'Cuba Lagi!'}
           </h2>
           <p style={{ margin: '0 0 6px', color: 'var(--muted)', fontSize: 14 }}>
-            {quiz.subject.name} • Tahun {year}
+            {baseQuiz.subject.name} • Tahun {year} ({baseQuiz.chapterTitle})
           </p>
           <p style={{ margin: '0 0 20px', color: '#2563eb', fontSize: 12, fontWeight: 700 }}>
-            📚 {quiz.ref}
+            📚 {baseQuiz.ref}
           </p>
 
           <div
@@ -121,7 +130,7 @@ export default function ActiveQuiz({
               Kembali ke Senarai Kuiz <ArrowRight size={18} />
             </button>
             <button type="button" className="btn-secondary" onClick={handleRestart}>
-              <RotateCcw size={16} /> Main Semula
+              <RotateCcw size={16} /> Main Semula (Soalan Rawak)
             </button>
           </div>
         </div>
@@ -165,20 +174,29 @@ export default function ActiveQuiz({
         </div>
       </div>
 
-      {/* Subject Pill */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+      {/* Subject & Randomizer Pill */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8, flexWrap: 'wrap' }}>
         <span className="jakim-badge">
-          {quiz.subject.emoji} {quiz.subject.shortName} • Tahun {year}
+          {baseQuiz.subject.emoji} {baseQuiz.subject.shortName} • Thn {year}
         </span>
-        <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--muted)' }}>
-          SOALAN {index + 1} / {total}
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 4,
+            fontSize: 11,
+            fontWeight: 700,
+            color: '#64748b',
+          }}
+        >
+          <Shuffle size={12} /> Rawak • SOALAN {index + 1} / {total}
         </span>
       </div>
 
       {/* Question Card */}
       <div className="card" style={{ marginBottom: 16 }}>
         <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--muted)', marginBottom: 6 }}>
-          {quiz.topic}
+          {baseQuiz.topic}
         </div>
         <h2 style={{ margin: '0 0 10px', fontSize: 18, lineHeight: 1.5, fontWeight: 800 }}>
           {currentQuestion.q}

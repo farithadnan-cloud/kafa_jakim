@@ -108,7 +108,7 @@ export default function NotesTab({
               onStartChapterQuiz(selectedYear, studyData.subject.id, selectedSyllabus, activeChapter.index)
             }
           >
-            <Play size={16} fill="#fff" /> Kuiz {activeChapter.babLabel} ({activeChapter.questions.length} Soalan)
+            <Play size={16} fill="#fff" /> Kuiz {activeChapter.babLabel} (Soalan Rawak • {activeChapter.questions.length} Soalan)
           </button>
         </div>
 

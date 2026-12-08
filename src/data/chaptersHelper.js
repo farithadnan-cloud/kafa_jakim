@@ -90,3 +90,27 @@ export function getQuizForChapter(year, subjectId, syllabus = 'jais', chapterInd
 export function getAllSubjectsList(year, syllabus = 'jais') {
   return getSubjectsForYear(year, syllabus);
 }
+
+export function shuffleQuizQuestions(questions) {
+  const arr = questions.map((q) => {
+    const indexedOptions = q.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === q.answer,
+    }));
+    for (let i = indexedOptions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
+    }
+    return {
+      ...q,
+      options: indexedOptions.map((o) => o.text),
+      answer: indexedOptions.findIndex((o) => o.isCorrect),
+    };
+  });
+
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}

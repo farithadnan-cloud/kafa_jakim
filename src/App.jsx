@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, BookOpen, Home, Layers, Users } from 'lucide-react';
+import { BarChart3, BookOpen, Gamepad2, Home, Layers } from 'lucide-react';
 import Onboarding from './components/Onboarding';
 import HomeTab from './components/HomeTab';
 import NotesTab from './components/NotesTab';
 import QuizSelectTab from './components/QuizSelectTab';
+import GamesTab from './components/GamesTab';
 import ActiveQuiz from './components/ActiveQuiz';
 import StatsTab from './components/StatsTab';
 import ParentTab from './components/ParentTab';
@@ -154,7 +155,19 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'stats' && <StatsTab profile={profile} />}
+        {activeTab === 'games' && (
+          <GamesTab
+            selectedSyllabus={syllabus}
+            onSelectSyllabus={setSyllabus}
+            selectedYear={quizYear}
+            onSelectYear={setQuizYear}
+            onFinishGame={handleQuizFinish}
+          />
+        )}
+
+        {activeTab === 'stats' && (
+          <StatsTab profile={profile} onOpenParent={() => setActiveTab('parent')} />
+        )}
 
         {activeTab === 'parent' && (
           <ParentTab
@@ -192,19 +205,19 @@ export default function App() {
         </button>
         <button
           type="button"
-          className={`nav-item ${activeTab === 'stats' ? 'active' : ''}`}
+          className={`nav-item ${activeTab === 'games' ? 'active' : ''}`}
+          onClick={() => setActiveTab('games')}
+        >
+          <Gamepad2 size={20} />
+          <span>Game</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-item ${activeTab === 'stats' || activeTab === 'parent' ? 'active' : ''}`}
           onClick={() => setActiveTab('stats')}
         >
           <BarChart3 size={20} />
           <span>Prestasi</span>
-        </button>
-        <button
-          type="button"
-          className={`nav-item ${activeTab === 'parent' ? 'active' : ''}`}
-          onClick={() => setActiveTab('parent')}
-        >
-          <Users size={20} />
-          <span>Ibu Bapa</span>
         </button>
       </nav>
     </div>

@@ -1,7 +1,7 @@
-import { Award, CheckCircle2, History, Target } from 'lucide-react';
+import { Award, CheckCircle2, History, Target, Users } from 'lucide-react';
 import { calculateLevel } from '../data';
 
-export default function StatsTab({ profile }) {
+export default function StatsTab({ profile, onOpenParent }) {
   const levelInfo = calculateLevel(profile.stars);
   const attempts = profile.attempts || [];
   const totalQuestions = attempts.reduce((acc, item) => acc + item.total, 0);
@@ -39,6 +39,17 @@ export default function StatsTab({ profile }) {
           {levelInfo.toNextLevel} bintang lagi ke Level {levelInfo.level + 1}
         </div>
       </div>
+
+      {onOpenParent && (
+        <button
+          type="button"
+          className="btn-secondary"
+          style={{ width: '100%' }}
+          onClick={onOpenParent}
+        >
+          <Users size={16} /> Buka Paparan Ibu Bapa & Tukar Tahun
+        </button>
+      )}
 
       {/* 3 Stats */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>

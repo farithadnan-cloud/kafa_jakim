@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, Shuffle, X, XCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, Shuffle, Volume2, X, XCircle } from 'lucide-react';
 import { getQuizForChapter, shuffleQuizQuestions } from '../data/chaptersHelper';
+import { getSpeechLangForSubject, playTone, speakText, stopSpeaking } from '../utils/soundHelper';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -50,7 +51,9 @@ export default function ActiveQuiz({
   const handleCheck = () => {
     if (selected === null || checked) return;
     setChecked(true);
-    if (selected === currentQuestion.answer) {
+    const right = selected === currentQuestion.answer;
+    playTone(right ? 'correct' : 'wrong');
+    if (right) {
       setCorrectCount((prev) => prev + 1);
     }
   };
@@ -148,7 +151,10 @@ export default function ActiveQuiz({
           type="button"
           className="btn-secondary"
           style={{ padding: '8px 12px', fontSize: 13 }}
-          onClick={onExit}
+          onClick={() => {
+            stopSpeaking();
+            onExit();
+          }}
         >
           <X size={16} /> Keluar
         </button>
@@ -201,20 +207,42 @@ export default function ActiveQuiz({
         <h2 style={{ margin: '0 0 10px', fontSize: 18, lineHeight: 1.5, fontWeight: 800 }}>
           {currentQuestion.q}
         </h2>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            fontSize: 11,
-            fontWeight: 700,
-            color: '#1d4ed8',
-            background: '#eff6ff',
-            padding: '4px 10px',
-            borderRadius: 999,
-          }}
-        >
-          <BookOpen size={12} /> Rujukan: {questionRef}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              fontSize: 11,
+              fontWeight: 700,
+              color: '#1d4ed8',
+              background: '#eff6ff',
+              padding: '4px 10px',
+              borderRadius: 999,
+            }}
+          >
+            <BookOpen size={12} /> Rujukan: {questionRef}
+          </div>
+          <button
+            type="button"
+            onClick={() => speakText(currentQuestion.q, getSpeechLangForSubject(baseQuiz.subject.id))}
+            style={{
+              border: 'none',
+              background: '#f1f5f9',
+              color: '#334155',
+              borderRadius: 999,
+              padding: '4px 10px',
+              fontSize: 11,
+              fontWeight: 700,
+              fontFamily: 'inherit',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+            }}
+          >
+            <Volume2 size={12} /> Baca Soalan
+          </button>
         </div>
       </div>
 

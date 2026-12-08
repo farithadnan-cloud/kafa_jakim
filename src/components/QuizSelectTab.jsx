@@ -1,5 +1,7 @@
-import { ChevronRight, Play } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronDown, ChevronRight, ChevronUp, Play } from 'lucide-react';
 import { getSubjectsForYear, SYLLABI, YEARS } from '../data';
+import { getStudyChapters } from '../data/chaptersHelper';
 
 export default function QuizSelectTab({
   selectedSyllabus,
@@ -8,6 +10,7 @@ export default function QuizSelectTab({
   onSelectYear,
   onStartQuiz,
 }) {
+  const [expandedSubject, setExpandedSubject] = useState(null);
   const subjects = getSubjectsForYear(selectedYear, selectedSyllabus);
 
   return (
@@ -22,7 +25,10 @@ export default function QuizSelectTab({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onSelectSyllabus(item.id)}
+                onClick={() => {
+                  onSelectSyllabus(item.id);
+                  setExpandedSubject(null);
+                }}
                 className="card"
                 style={{
                   width: '100%',
@@ -96,86 +102,150 @@ export default function QuizSelectTab({
         </div>
       </div>
 
-      {/* Full Subject List */}
+      {/* Full Subject List with Bab Selection */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {subjects.map((sub) => (
-          <div
-            key={sub.id}
-            className="card"
-            style={{
-              padding: '14px 16px',
-              background: sub.tint,
-              borderColor: sub.border,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, minWidth: 0 }}>
+        {subjects.map((sub) => {
+          const isExpanded = expandedSubject === sub.id;
+          const study = isExpanded ? getStudyChapters(selectedYear, sub.id, selectedSyllabus) : null;
+
+          return (
+            <div
+              key={sub.id}
+              className="card"
+              style={{
+                padding: '14px 16px',
+                background: sub.tint,
+                borderColor: sub.border,
+              }}
+            >
               <div
                 style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 14,
-                  background: '#ffffff',
-                  border: `1px solid ${sub.border}`,
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 22,
-                  flexShrink: 0,
+                  justifyContent: 'space-between',
+                  gap: 12,
                 }}
               >
-                {sub.emoji}
-              </div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: 15 }}>{sub.name}</div>
-                <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{sub.topic}</div>
-                <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
-                  <span
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, minWidth: 0 }}>
+                  <div
                     style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      color: sub.accent,
+                      width: 44,
+                      height: 44,
+                      borderRadius: 14,
                       background: '#ffffff',
-                      padding: '2px 8px',
-                      borderRadius: 999,
+                      border: `1px solid ${sub.border}`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: 22,
+                      flexShrink: 0,
                     }}
                   >
-                    {sub.questionCount} Soalan
-                  </span>
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 600,
-                      color: '#475569',
-                      background: 'rgba(255,255,255,0.8)',
-                      padding: '2px 8px',
-                      borderRadius: 999,
-                    }}
-                  >
-                    📚 {sub.ref}
-                  </span>
+                    {sub.emoji}
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontWeight: 800, fontSize: 15 }}>{sub.name}</div>
+                    <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{sub.topic}</div>
+                    <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          color: sub.accent,
+                          background: '#ffffff',
+                          padding: '2px 8px',
+                          borderRadius: 999,
+                        }}
+                      >
+                        3 Bab • {sub.questionCount} Soalan
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 600,
+                          color: '#475569',
+                          background: 'rgba(255,255,255,0.8)',
+                          padding: '2px 8px',
+                          borderRadius: 999,
+                        }}
+                      >
+                        📚 {sub.ref}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
 
-            <button
-              type="button"
-              className="btn-primary"
-              style={{
-                width: 'auto',
-                padding: '10px 14px',
-                fontSize: 13,
-                flexShrink: 0,
-              }}
-              onClick={() => onStartQuiz(selectedYear, sub.id, selectedSyllabus)}
-            >
-              <Play size={14} fill="#fff" /> Mula
-            </button>
-          </div>
-        ))}
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{
+                    padding: '9px 12px',
+                    fontSize: 12,
+                    flexShrink: 0,
+                  }}
+                  onClick={() => setExpandedSubject(isExpanded ? null : sub.id)}
+                >
+                  Pilih Bab {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                </button>
+              </div>
+
+              {isExpanded && study && (
+                <div
+                  style={{
+                    marginTop: 12,
+                    paddingTop: 12,
+                    borderTop: `1px solid ${sub.border}`,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 8,
+                  }}
+                >
+                  {study.chapters.map((ch) => (
+                    <div
+                      key={ch.index}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        background: '#ffffff',
+                        padding: '10px 12px',
+                        borderRadius: 12,
+                        border: '1px solid var(--border)',
+                      }}
+                    >
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 800 }}>
+                          {ch.babLabel}: {ch.title}
+                        </div>
+                        <div style={{ fontSize: 11, color: 'var(--muted)' }}>
+                          {ch.questions.length} Soalan
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ width: 'auto', padding: '7px 12px', fontSize: 12 }}
+                        onClick={() => onStartQuiz(selectedYear, sub.id, selectedSyllabus, ch.index)}
+                      >
+                        <Play size={13} fill="#fff" /> Mula
+                      </button>
+                    </div>
+                  ))}
+
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    style={{ padding: '10px 14px', fontSize: 13 }}
+                    onClick={() => onStartQuiz(selectedYear, sub.id, selectedSyllabus, null)}
+                  >
+                    <Play size={14} fill="#fff" /> Ujian Penuh Semua Bab ({sub.questionCount} Soalan)
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

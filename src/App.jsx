@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, BookOpen, Home, Users } from 'lucide-react';
+import { BarChart3, BookOpen, Home, Layers, Users } from 'lucide-react';
 import Onboarding from './components/Onboarding';
 import HomeTab from './components/HomeTab';
+import NotesTab from './components/NotesTab';
 import QuizSelectTab from './components/QuizSelectTab';
 import ActiveQuiz from './components/ActiveQuiz';
 import StatsTab from './components/StatsTab';
@@ -15,6 +16,7 @@ const DEFAULT_PROFILE = {
   year: 1,
   stars: 0,
   attempts: [],
+  masteredCards: [],
 };
 
 function loadProfile() {
@@ -49,13 +51,14 @@ export default function App() {
       year,
       stars: 0,
       attempts: [],
+      masteredCards: [],
     });
     setQuizYear(year);
     setActiveTab('home');
   };
 
-  const handleStartQuiz = (year, subjectId, chosenSyllabus = syllabus) => {
-    setActiveQuiz({ year, subjectId, syllabus: chosenSyllabus });
+  const handleStartQuiz = (year, subjectId, chosenSyllabus = syllabus, chapterIndex = null) => {
+    setActiveQuiz({ year, subjectId, syllabus: chosenSyllabus, chapterIndex });
   };
 
   const handleQuizFinish = (result) => {
@@ -70,6 +73,17 @@ export default function App() {
         ...(prev.attempts || []),
       ],
     }));
+  };
+
+  const handleToggleMastered = (cardId) => {
+    setProfile((prev) => {
+      const current = prev.masteredCards || [];
+      const exists = current.includes(cardId);
+      return {
+        ...prev,
+        masteredCards: exists ? current.filter((id) => id !== cardId) : [...current, cardId],
+      };
+    });
   };
 
   const handleChangeYear = (year) => {
@@ -95,6 +109,7 @@ export default function App() {
         year={activeQuiz.year}
         subjectId={activeQuiz.subjectId}
         syllabus={activeQuiz.syllabus}
+        chapterIndex={activeQuiz.chapterIndex}
         onExit={() => setActiveQuiz(null)}
         onFinish={handleQuizFinish}
       />
@@ -114,6 +129,18 @@ export default function App() {
               setQuizYear(profile.year);
               setActiveTab('quiz');
             }}
+          />
+        )}
+
+        {activeTab === 'notes' && (
+          <NotesTab
+            selectedSyllabus={syllabus}
+            onSelectSyllabus={setSyllabus}
+            selectedYear={quizYear}
+            onSelectYear={setQuizYear}
+            masteredCards={profile.masteredCards || []}
+            onToggleMastered={handleToggleMastered}
+            onStartChapterQuiz={handleStartQuiz}
           />
         )}
 
@@ -146,6 +173,14 @@ export default function App() {
         >
           <Home size={20} />
           <span>Utama</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-item ${activeTab === 'notes' ? 'active' : ''}`}
+          onClick={() => setActiveTab('notes')}
+        >
+          <Layers size={20} />
+          <span>Nota</span>
         </button>
         <button
           type="button"

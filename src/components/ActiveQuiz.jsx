@@ -1,11 +1,18 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, X, XCircle } from 'lucide-react';
-import { getQuizData } from '../data';
+import { getQuizForChapter } from '../data/chaptersHelper';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-export default function ActiveQuiz({ year, subjectId, syllabus = 'jais', onExit, onFinish }) {
-  const quiz = getQuizData(year, subjectId, syllabus);
+export default function ActiveQuiz({
+  year,
+  subjectId,
+  syllabus = 'jais',
+  chapterIndex = null,
+  onExit,
+  onFinish,
+}) {
+  const quiz = getQuizForChapter(year, subjectId, syllabus, chapterIndex);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);

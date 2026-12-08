@@ -1,0 +1,24 @@
+{
+  "name": "KAFA JAKIM — Pembelajaran & Simulasi Kuiz",
+  "short_name": "KAFA JAKIM",
+  "description": "Aplikasi pembelajaran dan kuiz interaktif Silibus Rasmi KAFA JAKIM Tahun 1–6.",
+  "start_url": "/kafa_jakim/",
+  "scope": "/kafa_jakim/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#15803d",
+  "background_color": "#f4f7fb",
+  "icons": [
+    {
+      "src": "/kafa_jakim/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/kafa_jakim/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

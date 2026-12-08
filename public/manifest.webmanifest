@@ -1,7 +1,7 @@
 {
-  "name": "KAFA JAKIM — Pembelajaran & Simulasi Kuiz",
-  "short_name": "KAFA JAKIM",
-  "description": "Aplikasi pembelajaran dan kuiz interaktif Silibus Rasmi KAFA JAKIM Tahun 1–6.",
+  "name": "KAFA JAIS & Sekolah Rendah — Pembelajaran & Kuiz",
+  "short_name": "KAFA JAIS",
+  "description": "Aplikasi pembelajaran dan kuiz interaktif Silibus KAFA JAIS & KSSR Sekolah Rendah Tahun 1–6.",
   "start_url": "/kafa_jakim/",
   "scope": "/kafa_jakim/",
   "display": "standalone",

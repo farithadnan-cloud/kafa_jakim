@@ -1,10 +1,17 @@
 import { ArrowRight, Play, Star, Trophy } from 'lucide-react';
-import { calculateLevel, getDailyChallenge, getSubjectsForYear } from '../data';
+import { calculateLevel, getDailyChallenge, getSubjectsForYear, SYLLABI } from '../data';
 
-export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
-  const subjects = getSubjectsForYear(profile.year);
-  const daily = getDailyChallenge(profile.year);
+export default function HomeTab({
+  profile,
+  syllabus,
+  onChangeSyllabus,
+  onStartQuiz,
+  onGoToQuizTab,
+}) {
+  const subjects = getSubjectsForYear(profile.year, syllabus);
+  const daily = getDailyChallenge(profile.year, syllabus);
   const levelInfo = calculateLevel(profile.stars);
+  const activeSyllabus = SYLLABI.find((s) => s.id === syllabus) || SYLLABI[0];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -33,13 +40,14 @@ export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
               marginBottom: 8,
             }}
           >
-            Silibus JAKIM • Tahun {profile.year} {profile.year === 5 ? '(UPKK)' : ''}
+            {activeSyllabus.emoji} {activeSyllabus.name} • Tahun {profile.year}{' '}
+            {profile.year === 5 ? '(UPKK)' : profile.year === 6 ? '(PSRA)' : ''}
           </span>
           <h2 style={{ margin: '0 0 4px', fontSize: 21, fontWeight: 800 }}>
             Assalamualaikum, {profile.name}! 👋
           </h2>
           <p style={{ margin: 0, fontSize: 13, color: '#cbd5e1' }}>
-            Jom kumpul bintang & kuasai semua 9 subjek KAFA hari ini.
+            Jom ulang kaji berpandukan buku teks rasmi & kumpul bintang hari ini.
           </p>
         </div>
         <div
@@ -55,8 +63,39 @@ export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
             flexShrink: 0,
           }}
         >
-          🕌
+          {activeSyllabus.emoji}
         </div>
+      </div>
+
+      {/* Syllabus Switcher */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        {SYLLABI.map((item) => {
+          const active = syllabus === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onChangeSyllabus(item.id)}
+              style={{
+                padding: '10px 12px',
+                borderRadius: 14,
+                border: active ? '2px solid #2563eb' : '1.5px solid var(--border)',
+                background: active ? '#eff6ff' : '#ffffff',
+                color: active ? '#1e3a8a' : 'var(--text)',
+                fontFamily: 'inherit',
+                cursor: 'pointer',
+                textAlign: 'left',
+              }}
+            >
+              <div style={{ fontWeight: 800, fontSize: 13 }}>
+                {item.emoji} {item.name}
+              </div>
+              <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>
+                {item.badge}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* Daily Challenge */}
@@ -88,7 +127,7 @@ export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
             type="button"
             className="btn-primary"
             style={{ width: 'auto', padding: '10px 14px', fontSize: 13 }}
-            onClick={() => onStartQuiz(profile.year, daily.subject.id)}
+            onClick={() => onStartQuiz(profile.year, daily.subject.id, syllabus)}
           >
             <Play size={15} fill="#fff" /> Main
           </button>
@@ -97,7 +136,7 @@ export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
 
       {/* Primary CTA */}
       <button type="button" className="btn-primary" onClick={onGoToQuizTab}>
-        Mula Kuiz Baru — Pilih Subjek JAKIM <ArrowRight size={18} />
+        Mula Kuiz Baru — Pilih Subjek {activeSyllabus.name} <ArrowRight size={18} />
       </button>
 
       {/* Progress */}
@@ -123,7 +162,7 @@ export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
           <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>
-            Semua Subjek KAFA JAKIM ({subjects.length})
+            Subjek {activeSyllabus.name} ({subjects.length})
           </h3>
           <button
             type="button"
@@ -137,7 +176,7 @@ export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
               cursor: 'pointer',
             }}
           >
-            Tukar Tahun
+            Lihat Semua
           </button>
         </div>
         <div className="subject-grid">
@@ -147,7 +186,7 @@ export default function HomeTab({ profile, onStartQuiz, onGoToQuizTab }) {
               type="button"
               className="subject-card"
               style={{ background: sub.tint, borderColor: sub.border }}
-              onClick={() => onStartQuiz(profile.year, sub.id)}
+              onClick={() => onStartQuiz(profile.year, sub.id, syllabus)}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                 <span style={{ fontSize: 26 }}>{sub.emoji}</span>

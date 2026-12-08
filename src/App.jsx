@@ -7,7 +7,7 @@ import ActiveQuiz from './components/ActiveQuiz';
 import StatsTab from './components/StatsTab';
 import ParentTab from './components/ParentTab';
 
-const STORAGE_KEY = 'kafa-jakim-progress';
+const STORAGE_KEY = 'kafa-jais-kssr-progress';
 
 const DEFAULT_PROFILE = {
   onboarded: false,
@@ -19,7 +19,7 @@ const DEFAULT_PROFILE = {
 
 function loadProfile() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('kafa-jakim-progress');
     if (!raw) return DEFAULT_PROFILE;
     return { ...DEFAULT_PROFILE, ...JSON.parse(raw) };
   } catch {
@@ -30,6 +30,7 @@ function loadProfile() {
 export default function App() {
   const [profile, setProfile] = useState(loadProfile);
   const [activeTab, setActiveTab] = useState('home');
+  const [syllabus, setSyllabus] = useState('jais');
   const [quizYear, setQuizYear] = useState(() => loadProfile().year || 1);
   const [activeQuiz, setActiveQuiz] = useState(null);
 
@@ -53,8 +54,8 @@ export default function App() {
     setActiveTab('home');
   };
 
-  const handleStartQuiz = (year, subjectId) => {
-    setActiveQuiz({ year, subjectId });
+  const handleStartQuiz = (year, subjectId, chosenSyllabus = syllabus) => {
+    setActiveQuiz({ year, subjectId, syllabus: chosenSyllabus });
   };
 
   const handleQuizFinish = (result) => {
@@ -78,6 +79,7 @@ export default function App() {
 
   const handleResetProgress = () => {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('kafa-jakim-progress');
     setProfile(DEFAULT_PROFILE);
     setActiveQuiz(null);
     setActiveTab('home');
@@ -92,6 +94,7 @@ export default function App() {
       <ActiveQuiz
         year={activeQuiz.year}
         subjectId={activeQuiz.subjectId}
+        syllabus={activeQuiz.syllabus}
         onExit={() => setActiveQuiz(null)}
         onFinish={handleQuizFinish}
       />
@@ -104,6 +107,8 @@ export default function App() {
         {activeTab === 'home' && (
           <HomeTab
             profile={profile}
+            syllabus={syllabus}
+            onChangeSyllabus={setSyllabus}
             onStartQuiz={handleStartQuiz}
             onGoToQuizTab={() => {
               setQuizYear(profile.year);
@@ -114,6 +119,8 @@ export default function App() {
 
         {activeTab === 'quiz' && (
           <QuizSelectTab
+            selectedSyllabus={syllabus}
+            onSelectSyllabus={setSyllabus}
             selectedYear={quizYear}
             onSelectYear={setQuizYear}
             onStartQuiz={handleStartQuiz}

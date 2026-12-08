@@ -1,0 +1,725 @@
+// Silibus KSSR Sekolah Rendah (Tahun 1–6) berdasarkan Buku Teks Digital KPM / DBP
+// Merangkumi semua subjek teras & elektif sekolah rendah dalam folder "Sekolah Rendah"
+
+export const KSSR_SUBJECTS = [
+  {
+    id: 'bm',
+    name: 'Bahasa Melayu (SK)',
+    shortName: 'Bahasa Melayu',
+    emoji: '🇲🇾',
+    upkkNote: 'Buku Teks BM (DBP)',
+    tint: '#EFF6FF',
+    border: '#BFDBFE',
+    accent: '#2563EB',
+    description: 'Tatabahasa, pemahaman, simpulan bahasa dan penulisan KSSR.',
+  },
+  {
+    id: 'bi',
+    name: 'English (CEFR / SK)',
+    shortName: 'English',
+    emoji: '🇬🇧',
+    upkkNote: 'Super Minds / Academy Stars',
+    tint: '#FAF5FF',
+    border: '#E9D5FF',
+    accent: '#9333EA',
+    description: 'Grammar, vocabulary, reading comprehension and daily expressions.',
+  },
+  {
+    id: 'mat',
+    name: 'Matematik (SK / DLP)',
+    shortName: 'Matematik',
+    emoji: '➗',
+    upkkNote: 'Buku Teks Matematik (DBP)',
+    tint: '#FFFBEB',
+    border: '#FDE68A',
+    accent: '#D97706',
+    description: 'Nombor, operasi asas, pecahan, perpuluhan, ukuran dan penyelesaian masalah.',
+  },
+  {
+    id: 'sains',
+    name: 'Sains (SK / DLP)',
+    shortName: 'Sains',
+    emoji: '🔬',
+    upkkNote: 'Buku Teks Sains (DBP)',
+    tint: '#F0FDF4',
+    border: '#BBF7D0',
+    accent: '#16A34A',
+    description: 'Kemahiran proses sains, hidupan, bahan, bumi dan angkasa.',
+  },
+  {
+    id: 'sejarah',
+    name: 'Sejarah & Kenegaraan',
+    shortName: 'Sejarah',
+    emoji: '🏛️',
+    upkkNote: 'Buku Teks Sejarah (DBP)',
+    tint: '#FFF1F2',
+    border: '#FECDD3',
+    accent: '#E11D48',
+    description: 'Sejarah awal negara, Kesultanan Melayu Melaka, kemerdekaan dan Malaysia.',
+  },
+  {
+    id: 'pjpk',
+    name: 'Pendidikan Jasmani & Kesihatan',
+    shortName: 'PJPK',
+    emoji: '⚽',
+    upkkNote: 'Buku Teks PJPK (DBP)',
+    tint: '#ECFEFF',
+    border: '#A5F3FC',
+    accent: '#0891B2',
+    description: 'Kecergasan fizikal, pemakanan sihat, keselamatan diri dan sukan.',
+  },
+  {
+    id: 'seni',
+    name: 'Pendidikan Seni & Muzik',
+    shortName: 'Kesenian',
+    emoji: '🎨',
+    upkkNote: 'Buku Teks Kesenian (DBP)',
+    tint: '#F0FDFA',
+    border: '#99F6E4',
+    accent: '#0D9488',
+    description: 'Unsur seni, warna asas, kraf tradisional, irama dan lagu patriotik.',
+  },
+  {
+    id: 'tmk',
+    name: 'TMK & Literasi Digital',
+    shortName: 'TMK / Digital',
+    emoji: '💻',
+    upkkNote: 'Buku Teks TMK (DBP)',
+    tint: '#EEF2FF',
+    border: '#C7D2FE',
+    accent: '#4F46E5',
+    description: 'Perkakasan komputer, rangkaian, keselamatan siber dan pengaturcaraan asas.',
+  },
+];
+
+const KSSR_BANK = {
+  bm: {
+    1: {
+      topic: 'Kata Nama, Huruf Vokal & Ayat Tunggal',
+      ref: 'Buku Teks Bahasa Melayu Thn 1 SK (DBP)',
+      questions: [
+        { q: 'Manakah antara berikut merupakan Kata Nama Am?', options: ['Si Comel', 'Kucing', 'Ahmad', 'Malaysia'], answer: 1, explanation: 'Kata Nama Am merujuk kepada benda, haiwan atau tempat secara umum dan ditulis dengan huruf kecil (kucing).', ref: 'BM Thn 1 SK, Unit 1' },
+        { q: 'Pilih imbuhan awalan yang betul: "Ali sedang ___ buku di perpustakaan."', options: ['membaca', 'dibaca', 'terbaca', 'bacaan'], answer: 0, explanation: 'Kata kerja aktif menggunakan imbuhan meN- (membaca).', ref: 'BM Thn 1 SK' },
+        { q: 'Apakah kata berlawan bagi perkataan "Besar"?', options: ['Tinggi', 'Kecil', 'Panjang', 'Luas'], answer: 1, explanation: 'Antonim (kata berlawan) bagi besar ialah kecil.', ref: 'BM Thn 1 SK' },
+        { q: 'Tanda baca apakah yang digunakan di akhir ayat tanya?', options: ['Tanda noktah (.)', 'Tanda soal (?)', 'Tanda koma (,)', 'Tanda seru (!)'], answer: 1, explanation: 'Ayat tanya diakhiri dengan tanda soal (?).', ref: 'BM Thn 1 SK' },
+        { q: 'Manakah kata ganti nama diri pertama yang betul?', options: ['Saya', 'Kamu', 'Dia', 'Mereka'], answer: 0, explanation: '"Saya" dan "aku" ialah kata ganti nama diri pertama.', ref: 'BM Thn 1 SK' },
+        { q: 'Pilih penjodoh bilangan yang sesuai bagi "se___ pensel":', options: ['buah', 'batang', 'ekor', 'helai'], answer: 1, explanation: 'Penjodoh bilangan bagi benda panjang seperti pensel ialah "batang".', ref: 'BM Thn 1 SK' },
+      ],
+    },
+    2: {
+      topic: 'Kata Kerja, Kata Adjektif & Simpulan Bahasa Asas',
+      ref: 'Buku Teks Bahasa Melayu Thn 2 SK (DBP)',
+      questions: [
+        { q: 'Apakah maksud simpulan bahasa "Ringan tulang"?', options: ['Pemalas', 'Rajin bekerja dan suka membantu', 'Sakit badan', 'Kurus'], answer: 1, explanation: 'Ringan tulang bermaksud rajin berusaha atau membantu orang lain.', ref: 'BM Thn 2 SK' },
+        { q: 'Manakah antara berikut ialah Kata Adjektif (Kata Sifat)?', options: ['Berlari', 'Cantik', 'Meja', 'Di sekolah'], answer: 1, explanation: '"Cantik" menerangkan sifat sesuatu benda atau orang.', ref: 'BM Thn 2 SK' },
+        { q: 'Pilih kata hubung yang sesuai: "Amin suka makan epal ___ oren."', options: ['tetapi', 'dan', 'kerana', 'supaya'], answer: 1, explanation: '"dan" digunakan untuk menggabungkan dua perkara yang setara.', ref: 'BM Thn 2 SK' },
+        { q: 'Penjodoh bilangan bagi sekeping kertas ialah:', options: ['helai', 'biji', 'ekor', 'buah'], answer: 0, explanation: 'Benda nipis dan lebar seperti kertas dan baju menggunakan penjodoh bilangan "helai".', ref: 'BM Thn 2 SK' },
+        { q: 'Apakah kata seerti (sinonim) bagi "Gembira"?', options: ['Sedih', 'Riang / Sukacita', 'Marah', 'Takut'], answer: 1, explanation: 'Sinonim bagi gembira ialah riang atau sukacita.', ref: 'BM Thn 2 SK' },
+        { q: 'Pilih ayat yang menggunakan Kata Nama Khas dengan betul:', options: ['Ibu membeli kereta proton saga.', 'Ibu membeli kereta Proton Saga.', 'ibu membeli kereta Proton saga.', 'Ibu membeli Kereta proton Saga.'], answer: 1, explanation: 'Kata Nama Khas (Proton Saga) mesti bermula dengan huruf besar.', ref: 'BM Thn 2 SK' },
+      ],
+    },
+    3: {
+      topic: 'Kata Sendi Nama, Imbuhan & Ayat Majmuk',
+      ref: 'Buku Teks Bahasa Melayu Thn 3 SK KSSR Semakan (DBP)',
+      questions: [
+        { q: 'Pilih kata sendi nama yang betul: "Hadiah ini adalah ___ ibu saya."', options: ['dari', 'untuk', 'pada', 'ke'], answer: 1, explanation: '"untuk" menunjukkan kegunaan atau penerima sesuatu.', ref: 'BM Thn 3 SK' },
+        { q: 'Apakah perbezaan penggunaan "dari" dan "daripada"?', options: ['"Dari" untuk tempat/masa/arah; "daripada" untuk orang, perbandingan dan asal kejadian', 'Kedua-duanya sama sahaja', '"Daripada" untuk tempat', '"Dari" untuk orang'], answer: 0, explanation: 'Contoh: Datang dari sekolah; Hadiah daripada ayah; Meja diperbuat daripada kayu.', ref: 'BM Thn 3 SK' },
+        { q: 'Manakah ayat yang menggunakan kata ganda penuh?', options: ['Kanak-kanak sedang bermain di taman.', 'Ibu memasak nasi.', 'Ayah pergi bekerja.', 'Adik tidur lena.'], answer: 0, explanation: '"Kanak-kanak" ialah kata ganda penuh.', ref: 'BM Thn 3 SK' },
+        { q: 'Apakah maksud simpulan bahasa "Ambil berat"?', options: ['Mengangkat barang berat', 'Memberi perhatian atau prihatin', 'Tidak peduli', 'Marah'], answer: 1, explanation: 'Ambil berat bermaksud mengambil tahu atau prihatin terhadap sesuatu perkara.', ref: 'BM Thn 3 SK' },
+        { q: 'Pilih imbuhan apitan yang sesuai: "Kita mesti menjaga ___ alam sekitar."', options: ['kebersihan', 'bersih', 'membersih', 'terbersih'], answer: 0, explanation: 'Imbuhan apitan ke-...-an membentuk kata nama terbitan "kebersihan".', ref: 'BM Thn 3 SK' },
+        { q: 'Pilih ayat seru yang betul:', options: ['Wah, cantiknya pemandangan di sini!', 'Wah cantiknya pemandangan di sini.', 'Di manakah rumah kamu!', 'Siapakah nama kamu!'], answer: 0, explanation: 'Ayat seru bermula dengan kata seru (Wah, Aduh, Amboi) dan diakhiri tanda seru (!).', ref: 'BM Thn 3 SK' },
+      ],
+    },
+    4: {
+      topic: 'Kata Bilangan, Peribahasa & Penulisan Karangan',
+      ref: 'Buku Teks Bahasa Melayu Thn 4 (DBP)',
+      questions: [
+        { q: 'Apakah maksud peribahasa "Bagai aur dengan tebing"?', options: ['Saling bermusuhan', 'Tolong-menolong dan bekerjasama antara satu sama lain', 'Membuang masa', 'Tidak mendengar nasihat'], answer: 1, explanation: 'Aur dan tebing saling bergantung untuk kukuh, melambangkan kerjasama.', ref: 'BM Thn 4 (DBP)' },
+        { q: 'Pilih penggunaan kata pemeri yang betul: "Cikgu Faridah ___ guru kelas kami."', options: ['adalah', 'ialah', 'untuk', 'pada'], answer: 1, explanation: '"ialah" digunakan di hadapan frasa nama (guru kelas kami), manakala "adalah" di hadapan frasa adjektif/sendi.', ref: 'BM Thn 4 (DBP)' },
+        { q: 'Apakah kata hubung yang menunjukkan sebab?', options: ['walaupun', 'kerana', 'lalu', 'sambil'], answer: 1, explanation: '"kerana" dan "sebab" menerangkan punca sesuatu berlaku.', ref: 'BM Thn 4 (DBP)' },
+        { q: 'Pilih ayat yang betul tatabahasanya:', options: ['Semua murid-murid beratur di dewan.', 'Semua murid beratur di dewan.', 'Para-para hadirin dipersilakan duduk.', 'Banyak buku-buku di atas meja.'], answer: 1, explanation: 'Kata bilangan "semua" tidak boleh diikuti kata ganda jamak ("murid-murid").', ref: 'BM Thn 4 (DBP)' },
+        { q: 'Apakah maksud simpulan bahasa "Buah tangan"?', options: ['Buah-buahan di kebun', 'Hadiah atau cenderamata yang dibawa ketika menziarahi seseorang', 'Hasil kerja seni', 'Tangan yang kuat'], answer: 1, explanation: 'Buah tangan bermaksud hadiah yang dibawa semasa berkunjung.', ref: 'BM Thn 4 (DBP)' },
+        { q: 'Apakah tiga bahagian utama dalam sebuah karangan lengkap?', options: ['Tajuk, Gambar, Penutup', 'Pendahuluan, Isi-isi Penting, Penutup', 'Isi sahaja', 'Soalan dan Jawapan'], answer: 1, explanation: 'Karangan yang baik mempunyai Pendahuluan, beberapa perenggan Isi, dan Penutup.', ref: 'BM Thn 4 (DBP)' },
+      ],
+    },
+    5: {
+      topic: 'Ayat Pasif, Peribahasa & Pemahaman Teks',
+      ref: 'Buku Teks Bahasa Melayu Thn 5 (DBP)',
+      questions: [
+        { q: 'Pilih ayat pasif diri pertama yang betul:', options: ['Buku itu dibaca oleh saya.', 'Buku itu saya baca.', 'Saya membaca buku itu.', 'Buku itu dibaca saya.'], answer: 1, explanation: 'Untuk kata ganti nama diri pertama (saya/kami) dan kedua (kamu/anda), ayat pasif berbentuk "Buku itu saya baca".', ref: 'BM Thn 5 (DBP)' },
+        { q: 'Apakah maksud peribahasa "Melentur buluh biarlah dari rebungnya"?', options: ['Mendidik anak-anak hendaklah bermula sejak kecil lagi', 'Menanam buluh di belakang rumah', 'Membuat lemang pada hari raya', 'Membeli rebung di pasar'], answer: 0, explanation: 'Pendidikan awal membentuk akhlak yang kekal hingga dewasa.', ref: 'BM Thn 5 (DBP)' },
+        { q: 'Apakah maksud kata majmuk "Tanggungjawab"?', options: ['Kerja yang ringan', 'Kewajipan yang dipikul oleh seseorang', 'Jawapan yang panjang', 'Hadiah'], answer: 1, explanation: 'Tanggungjawab ialah kata majmuk mantap yang dieja rapat.', ref: 'BM Thn 5 (DBP)' },
+        { q: 'Manakah antara berikut merupakan kata majmuk mantap yang dieja serangkai?', options: ['Kerja sama', 'Kerjasama', 'Guru besar', 'Ibu bapa'], answer: 1, explanation: 'Antara kata majmuk mantap yang dieja rapat: kerjasama, antarabangsa, tanggungjawab, warganegara, matahari.', ref: 'BM Thn 5 (DBP)' },
+        { q: 'Apakah maksud "Seperti katak di bawah tempurung"?', options: ['Orang yang sangat bijak', 'Orang yang cetek pengetahuan dan tidak tahu perkembangan luar', 'Orang yang suka berenang', 'Orang yang rajin membaca'], answer: 1, explanation: 'Peribahasa ini menasihati kita agar meluaskan ilmu pengetahuan.', ref: 'BM Thn 5 (DBP)' },
+        { q: 'Pilih kata hubung berpasangan yang betul: "___ Amir ___ adiknya gemar bermain badminton."', options: ['Sama ada ... atau', 'Baik ... mahupun', 'Bukan sahaja ... malah', 'Makin ... makin'], answer: 1, explanation: '"Baik Amir mahupun adiknya..." menunjukkan kedua-duanya melakukan perkara yang sama.', ref: 'BM Thn 5 (DBP)' },
+      ],
+    },
+    6: {
+      topic: 'Sintaksis, Ulasan & Karangan Berformat',
+      ref: 'Buku Teks Bahasa Melayu Thn 6 (DBP)',
+      questions: [
+        { q: 'Manakah antara berikut merupakan karangan berformat?', options: ['Cerita rekaan', 'Surat kiriman rasmi, laporan dan syarahan', 'Fakta umum sahaja', 'Gambaran'], answer: 1, explanation: 'Surat kiriman rasmi/tidak rasmi, laporan, berita, ucapan dan syarahan mempunyai format khas.', ref: 'BM Thn 6 (DBP)' },
+        { q: 'Apakah maksud peribahasa "Di mana ada kemahuan, di situ ada jalan"?', options: ['Jika ada kesungguhan dan usaha, pasti ada cara untuk berjaya', 'Kita perlu membina jalan raya', 'Jangan berjalan waktu malam', 'Menunggu nasib sahaja'], answer: 0, explanation: 'Keazaman yang kuat membuka peluang kejayaan.', ref: 'BM Thn 6 (DBP)' },
+        { q: 'Pilih penggunaan "di" sebagai kata sendi nama yang betul (dieja jarak):', options: ['disimpan', 'di dalam bilik', 'dibaca', 'ditulis'], answer: 1, explanation: '"di" sebagai kata sendi tempat (di dalam, di sekolah, di rumah) dieja terpisah.', ref: 'BM Thn 6 (DBP)' },
+        { q: 'Apakah antonim bagi perkataan "Rajin"?', options: ['Tekun', 'Malas', 'Cekap', 'Gigih'], answer: 1, explanation: 'Lawan bagi rajin ialah malas.', ref: 'BM Thn 6 (DBP)' },
+        { q: 'Pilih ayat yang betul penggunaan tanda bacanya:', options: ['"Bilakah kita akan bertolak ke Melaka?" tanya Hakim.', '"Bilakah kita akan bertolak ke Melaka"? tanya Hakim.', 'Bilakah kita akan bertolak ke Melaka? tanya Hakim.', '"Bilakah kita akan bertolak ke Melaka," tanya Hakim?'], answer: 0, explanation: 'Cakap ajuk menggunakan tanda petik dan tanda soal diletakkan sebelum tanda petik penutup.', ref: 'BM Thn 6 (DBP)' },
+        { q: 'Apakah nilai murni utama dalam aktiviti gotong-royong di sekolah?', options: ['Mementingkan diri', 'Bekerjasama, prihatin dan bertanggungjawab menjaga kebersihan', 'Membazir masa', 'Berlumba-lumba pulang awal'], answer: 1, explanation: 'Gotong-royong memupuk semangat muafakat dan kebersihan persekitaran.', ref: 'BM Thn 6 (DBP)' },
+      ],
+    },
+  },
+
+  bi: {
+    1: {
+      topic: 'Greetings, Colours, Classroom Objects & Phonics',
+      ref: 'English Year 1 SK Textbook (Super Minds)',
+      questions: [
+        { q: 'What do you say when you meet your teacher in the morning?', options: ['Good night', 'Good morning, teacher!', 'Goodbye', 'See you next year'], answer: 1, explanation: '"Good morning" is used to greet someone in the morning.', ref: 'Year 1 Super Minds, Unit 0' },
+        { q: 'Which word is a primary colour?', options: ['Pencil', 'Blue', 'Table', 'Happy'], answer: 1, explanation: 'Blue, Red, and Yellow are primary colours.', ref: 'Year 1 Super Minds, Unit 1' },
+        { q: 'Choose the correct article: "This is ___ apple."', options: ['a', 'an', 'the', 'two'], answer: 1, explanation: 'We use "an" before words starting with a vowel sound (a, e, i, o, u).', ref: 'Year 1 English SK' },
+        { q: 'What is the plural of "book"?', options: ['bookes', 'books', 'book', 'booking'], answer: 1, explanation: 'Add "-s" to make regular nouns plural: one book, two books.', ref: 'Year 1 English SK' },
+        { q: 'Complete the sentence: "I ___ seven years old."', options: ['is', 'am', 'are', 'were'], answer: 1, explanation: 'Always use "am" with the pronoun "I".', ref: 'Year 1 Super Minds' },
+        { q: 'Which object do you use to write in your exercise book?', options: ['Eraser', 'Pencil', 'Ruler', 'Bag'], answer: 1, explanation: 'A pencil is used for writing and drawing.', ref: 'Year 1 Super Minds, Unit 1' },
+      ],
+    },
+    2: {
+      topic: 'Days of the Week, Clothes, Rooms & Present Continuous',
+      ref: 'English Year 2 SK Textbook (Super Minds)',
+      questions: [
+        { q: 'Which day comes after Monday?', options: ['Sunday', 'Tuesday', 'Friday', 'Saturday'], answer: 1, explanation: 'Monday -> Tuesday -> Wednesday -> Thursday -> Friday -> Saturday -> Sunday.', ref: 'Year 2 Super Minds, Unit 5' },
+        { q: 'Where do you usually sleep at home?', options: ['Kitchen', 'Bedroom', 'Garage', 'Garden'], answer: 1, explanation: 'We sleep in the bedroom.', ref: 'Year 2 Super Minds, Unit 6' },
+        { q: 'Complete the sentence: "She ___ reading a book now."', options: ['am', 'is', 'are', 'be'], answer: 1, explanation: 'Use "is" with singular subjects like He, She, or It.', ref: 'Year 2 English SK' },
+        { q: 'What do you wear on your feet before putting on shoes?', options: ['Hat', 'Socks', 'Jacket', 'Glasses'], answer: 1, explanation: 'We wear socks on our feet before wearing shoes.', ref: 'Year 2 Super Minds, Unit 7' },
+        { q: 'Choose the correct opposite of "Hot":', options: ['Warm', 'Cold', 'Big', 'Fast'], answer: 1, explanation: 'The opposite (antonym) of hot is cold.', ref: 'Year 2 English SK' },
+        { q: 'Complete: "They ___ playing football in the field."', options: ['is', 'am', 'are', 'was'], answer: 2, explanation: 'Use "are" with plural subjects like They, We, or You.', ref: 'Year 2 English SK' },
+      ],
+    },
+    3: {
+      topic: 'Time, Daily Routines, Seasons & Adverbs of Frequency',
+      ref: 'English Year 3 SK Textbook (Get Smart Plus 3)',
+      questions: [
+        { q: 'What time is "half past seven"?', options: ['7:00', '7:30', '6:30', '7:15'], answer: 1, explanation: '"Half past seven" means 30 minutes after 7:00 (7:30).', ref: 'Year 3 Get Smart Plus, Module 2' },
+        { q: 'Which word means doing something every single day without fail?', options: ['Never', 'Always', 'Sometimes', 'Rarely'], answer: 1, explanation: '"Always" means 100% of the time.', ref: 'Year 3 Get Smart Plus' },
+        { q: 'Choose the correct past tense: "Yesterday, we ___ to the zoo."', options: ['go', 'went', 'going', 'goes'], answer: 1, explanation: '"Went" is the irregular past tense of "go".', ref: 'Year 3 English SK' },
+        { q: 'Which season is usually snowy and very cold in temperate countries?', options: ['Summer', 'Winter', 'Spring', 'Autumn'], answer: 1, explanation: 'Winter is the coldest season of the year.', ref: 'Year 3 Get Smart Plus, Module 4' },
+        { q: 'Complete: "___ you like ice cream?"', options: ['Does', 'Do', 'Is', 'Has'], answer: 1, explanation: 'Use "Do" with "you", "I", "we", and "they" in simple present questions.', ref: 'Year 3 English SK' },
+        { q: 'What is the comparative form of "tall"?', options: ['tallest', 'taller', 'more tall', 'tall'], answer: 1, explanation: 'Use "-er" (taller) when comparing two things.', ref: 'Year 3 English SK' },
+      ],
+    },
+    4: {
+      topic: 'Past Simple, Comparatives, Celebrations & Health',
+      ref: 'English Year 4 SK Textbook (Get Smart Plus 4)',
+      questions: [
+        { q: 'Choose the correct sentence using the superlative:', options: ['Mount Kinabalu is the taller mountain in Malaysia.', 'Mount Kinabalu is the tallest mountain in Malaysia.', 'Mount Kinabalu is tall than Gunung Tahan.', 'Mount Kinabalu is most tall.'], answer: 1, explanation: 'Use "the + -est" (the tallest) when comparing three or more things.', ref: 'Year 4 English SK' },
+        { q: 'Which word is an uncountable noun?', options: ['Apple', 'Water', 'Chair', 'Pen'], answer: 1, explanation: 'Liquids like water, milk, and juice are uncountable nouns.', ref: 'Year 4 Get Smart Plus' },
+        { q: 'Complete: "We should ___ our teeth twice a day."', options: ['brushes', 'brush', 'brushed', 'brushing'], answer: 1, explanation: 'Modal verbs like "should", "must", and "can" are followed by the base verb.', ref: 'Year 4 English SK' },
+        { q: 'Choose the correct question word: "___ is your favourite subject?"', options: ['Who', 'What', 'Where', 'When'], answer: 1, explanation: 'Use "What" to ask about things or subjects.', ref: 'Year 4 English SK' },
+        { q: 'What is the past tense of "eat"?', options: ['eated', 'ate', 'eaten', 'eating'], answer: 1, explanation: '"Ate" is the simple past tense of "eat".', ref: 'Year 4 Get Smart Plus' },
+        { q: 'Which preposition is correct? "My birthday is ___ May."', options: ['on', 'in', 'at', 'under'], answer: 1, explanation: 'Use "in" for months and years (in May), "on" for days/dates, and "at" for exact times.', ref: 'Year 4 English SK' },
+      ],
+    },
+    5: {
+      topic: 'Towns & Places, Wildlife, Food & Future Plans',
+      ref: 'English Year 5 SK Textbook (English Plus 1)',
+      questions: [
+        { q: 'Complete: "There ___ a big library near my school."', options: ['are', 'is', 'were', 'have'], answer: 1, explanation: 'Use "There is" with singular nouns (a big library).', ref: 'Year 5 English Plus 1, Unit 1' },
+        { q: 'Which animal is endangered and protected in Malaysia?', options: ['House cat', 'Malayan Tiger', 'Chicken', 'Goldfish'], answer: 1, explanation: 'The Malayan Tiger is an endangered wildlife species.', ref: 'Year 5 English Plus 1, Unit 3' },
+        { q: 'Choose the correct future form: "I am ___ to visit Penang next week."', options: ['go', 'going', 'went', 'goes'], answer: 1, explanation: '"be + going to + verb" expresses a planned future action.', ref: 'Year 5 English Plus 1' },
+        { q: 'Which sentence uses "some" correctly?', options: ['I don’t have some money.', 'Would you like some water?', 'Is there some apples?', 'He hasn’t some pens.'], answer: 1, explanation: 'Use "some" in positive sentences and polite offers/requests.', ref: 'Year 5 English Plus 1, Unit 5' },
+        { q: 'What is the synonym of "enormous"?', options: ['Tiny', 'Huge', 'Weak', 'Slow'], answer: 1, explanation: '"Enormous" means extremely large or huge.', ref: 'Year 5 English SK' },
+        { q: 'Complete: "While I was studying, my brother ___ television."', options: ['watches', 'was watching', 'watch', 'is watching'], answer: 1, explanation: 'Two ongoing actions in the past use Past Continuous (was/were + -ing).', ref: 'Year 5 English Plus 1' },
+      ],
+    },
+    6: {
+      topic: 'Emergencies, Present Perfect, Passive Voice & Writing',
+      ref: 'English Year 6 SK Textbook (Academy Stars)',
+      questions: [
+        { q: 'Complete using Present Perfect: "She has ___ her homework already."', options: ['finish', 'finished', 'finishing', 'finishes'], answer: 1, explanation: 'Present Perfect uses "has/have + past participle" (has finished).', ref: 'Year 6 Academy Stars' },
+        { q: 'Which sentence is in the Passive Voice?', options: ['The chef cooked the meal.', 'The meal was cooked by the chef.', 'The chef is cooking now.', 'Cook the meal quickly!'], answer: 1, explanation: 'Passive voice puts the receiver of the action first (be + past participle).', ref: 'Year 6 Academy Stars' },
+        { q: 'What number should you dial in Malaysia for emergency police or ambulance help?', options: ['111', '999', '555', '888'], answer: 1, explanation: '999 is Malaysia’s emergency hotline.', ref: 'Year 6 Academy Stars, Unit 1' },
+        { q: 'Choose the correct conjunction: "Although it was raining heavily, they ___ the football match."', options: ['but continued', 'continued', 'so continued', 'because continued'], answer: 1, explanation: 'Never use "but" in the same sentence as "although".', ref: 'Year 6 English SK' },
+        { q: 'What is the meaning of the idiom "Piece of cake"?', options: ['Something very sweet', 'Something very easy to do', 'A birthday party', 'Something expensive'], answer: 1, explanation: '"A piece of cake" means a very easy task.', ref: 'Year 6 English SK' },
+        { q: 'Choose the correct tag question: "You like reading, ___?"', options: ['aren’t you', 'don’t you', 'didn’t you', 'do you'], answer: 1, explanation: 'Positive statement in simple present takes a negative tag with "don’t/doesn’t".', ref: 'Year 6 Academy Stars' },
+      ],
+    },
+  },
+
+  mat: {
+    1: {
+      topic: 'Nombor Hingga 100, Tambah, Tolak & Wang',
+      ref: 'Buku Teks Matematik Thn 1 SK (DBP)',
+      questions: [
+        { q: 'Apakah nilai tempat bagi digit 4 dalam nombor 47?', options: ['Sa', 'Puluh', 'Ratus', 'Ribu'], answer: 1, explanation: 'Dalam nombor 47, 4 berada di tempat Puluh (nilai 40) dan 7 di tempat Sa.', ref: 'Matematik Thn 1 SK, Jilid 1' },
+        { q: 'Kirakan: 25 + 13 = ?', options: ['35', '38', '48', '28'], answer: 1, explanation: '25 + 13 = 38.', ref: 'Matematik Thn 1 SK, Jilid 1' },
+        { q: 'Kirakan: 40 - 15 = ?', options: ['20', '25', '35', '15'], answer: 1, explanation: '40 - 15 = 25.', ref: 'Matematik Thn 1 SK, Jilid 1' },
+        { q: 'Berapakah jumlah nilai bagi 2 keping wang kertas RM5?', options: ['RM5', 'RM10', 'RM15', 'RM20'], answer: 1, explanation: 'RM5 + RM5 = RM10.', ref: 'Matematik Thn 1 SK, Jilid 2' },
+        { q: 'Bentuk apakah yang mempunyai 3 sisi lurus dan 3 bucu?', options: ['Segi empat sama', 'Segi tiga', 'Bulatan', 'Segi empat tepat'], answer: 1, explanation: 'Segi tiga mempunyai 3 sisi dan 3 bucu.', ref: 'Matematik Thn 1 SK, Jilid 2' },
+        { q: 'Satu hari bersamaan dengan berapa jam?', options: ['12 jam', '24 jam', '60 jam', '7 jam'], answer: 1, explanation: 'Satu hari lengkap ialah 24 jam.', ref: 'Matematik Thn 1 SK, Jilid 2' },
+      ],
+    },
+    2: {
+      topic: 'Nombor Hingga 1000, Darab, Bahagi & Pecahan Asas',
+      ref: 'Buku Teks Matematik Thn 2 SK (DBP)',
+      questions: [
+        { q: 'Apakah nombor dalam angka bagi "Tiga ratus lima puluh dua"?', options: ['325', '352', '532', '3052'], answer: 1, explanation: 'Tiga ratus (300) + lima puluh (50) + dua (2) = 352.', ref: 'Matematik Thn 2 SK' },
+        { q: 'Kirakan: 6 × 4 = ?', options: ['20', '24', '28', '10'], answer: 1, explanation: '6 kumpulan 4 ialah 24.', ref: 'Matematik Thn 2 SK' },
+        { q: 'Kirakan: 36 ÷ 6 = ?', options: ['5', '6', '7', '8'], answer: 1, explanation: '6 × 6 = 36, maka 36 ÷ 6 = 6.', ref: 'Matematik Thn 2 SK' },
+        { q: 'Sebiji kek dipotong kepada 4 bahagian sama besar. Satu bahagian mewakili pecahan apa?', options: ['1/2', '1/4', '3/4', '1/3'], answer: 1, explanation: '1 daripada 4 bahagian sama besar ialah 1/4 (satu perempat).', ref: 'Matematik Thn 2 SK' },
+        { q: '1 meter (m) bersamaan dengan berapa sentimeter (cm)?', options: ['10 cm', '100 cm', '1000 cm', '50 cm'], answer: 1, explanation: '1 m = 100 cm.', ref: 'Matematik Thn 2 SK' },
+        { q: 'Jika Aiman ada RM20 dan membeli buku berharga RM12, berapakah bakinya?', options: ['RM6', 'RM8', 'RM10', 'RM32'], answer: 1, explanation: 'RM20 - RM12 = RM8.', ref: 'Matematik Thn 2 SK' },
+      ],
+    },
+    3: {
+      topic: 'Nombor Hingga 10 000, Pecahan, Perpuluhan & Masa',
+      ref: 'Buku Teks Matematik Thn 3 SK (DBP)',
+      questions: [
+        { q: 'Bundarkan 3 470 kepada ratus yang terdekat:', options: ['3 400', '3 500', '3 000', '4 000'], answer: 1, explanation: 'Digit puluh ialah 7 (>= 5), maka ratus bertambah 1 menjadi 3 500.', ref: 'Matematik Thn 3 SK, Jilid 1' },
+        { q: 'Kirakan: 2 345 + 1 255 = ?', options: ['3 500', '3 600', '3 590', '4 600'], answer: 1, explanation: '2 345 + 1 255 = 3 600.', ref: 'Matematik Thn 3 SK, Jilid 1' },
+        { q: 'Tukarkan 3/10 kepada nombor perpuluhan:', options: ['0.03', '0.3', '3.0', '0.13'], answer: 1, explanation: '3 persepuluh ditulis sebagai 0.3.', ref: 'Matematik Thn 3 SK, Jilid 1' },
+        { q: '1 kilogram (kg) bersamaan dengan berapa gram (g)?', options: ['100 g', '1 000 g', '500 g', '10 g'], answer: 1, explanation: '1 kg = 1 000 g.', ref: 'Matematik Thn 3 SK, Jilid 2' },
+        { q: '1 jam bersamaan dengan berapa minit?', options: ['30 minit', '60 minit', '100 minit', '24 minit'], answer: 1, explanation: '1 jam = 60 minit.', ref: 'Matematik Thn 3 SK, Jilid 2' },
+        { q: 'Kirakan: 2/5 + 1/5 = ?', options: ['3/10', '3/5', '1/5', '2/5'], answer: 1, explanation: 'Penyebut sudah sama (5), jadi tambah pengangka: 2 + 1 = 3/5.', ref: 'Matematik Thn 3 SK, Jilid 1' },
+      ],
+    },
+    4: {
+      topic: 'Nombor Hingga 100 000, Pecahan Wajar & Perimeter/Luas',
+      ref: 'Buku Teks Matematik Thn 4 (DBP)',
+      questions: [
+        { q: 'Apakah nilai digit 6 dalam nombor 64 318?', options: ['6 000', '60 000', '600', '60'], answer: 1, explanation: 'Digit 6 berada di nilai tempat puluh ribu, jadi nilainya 60 000.', ref: 'Matematik Thn 4' },
+        { q: 'Berapakah perimeter sebuah segi empat sama yang sisinya berukuran 7 cm?', options: ['14 cm', '28 cm', '49 cm', '21 cm'], answer: 1, explanation: 'Perimeter = 7 + 7 + 7 + 7 = 28 cm.', ref: 'Matematik Thn 4' },
+        { q: 'Berapakah luas sebuah segi empat tepat dengan panjang 8 cm dan lebar 5 cm?', options: ['13 cm²', '26 cm²', '40 cm²', '20 cm²'], answer: 2, explanation: 'Luas = Panjang × Lebar = 8 × 5 = 40 cm².', ref: 'Matematik Thn 4' },
+        { q: 'Tukarkan pecahan tak wajar 7/3 kepada nombor bercampur:', options: ['1 2/3', '2 1/3', '2 2/3', '3 1/3'], answer: 1, explanation: '7 ÷ 3 = 2 baki 1, maka 2 1/3.', ref: 'Matematik Thn 4' },
+        { q: 'Kirakan: 4.5 + 2.75 = ?', options: ['6.25', '7.25', '7.15', '6.75'], answer: 1, explanation: '4.50 + 2.75 = 7.25.', ref: 'Matematik Thn 4' },
+        { q: '1 liter (ℓ) bersamaan dengan berapa mililiter (mℓ)?', options: ['100 mℓ', '1 000 mℓ', '500 mℓ', '10 000 mℓ'], answer: 1, explanation: '1 ℓ = 1 000 mℓ.', ref: 'Matematik Thn 4' },
+      ],
+    },
+    5: {
+      topic: 'Nombor Hingga 1 000 000, Peratus & Purata',
+      ref: 'Buku Teks Matematik Thn 5 (DBP)',
+      questions: [
+        { q: 'Tukarkan 3/4 kepada peratus (%):', options: ['50%', '75%', '25%', '80%'], answer: 1, explanation: '(3/4) × 100% = 75%.', ref: 'Matematik Thn 5' },
+        { q: 'Kirakan 20% daripada RM150:', options: ['RM20', 'RM30', 'RM40', 'RM15'], answer: 1, explanation: '(20/100) × RM150 = RM30.', ref: 'Matematik Thn 5' },
+        { q: 'Apakah purata (min) bagi nombor 10, 15, 20, dan 35?', options: ['18', '20', '25', '80'], answer: 1, explanation: 'Jumlah = 10 + 15 + 20 + 35 = 80. Purata = 80 ÷ 4 = 20.', ref: 'Matematik Thn 5' },
+        { q: 'Kirakan isi padu sebuah kuboid berukuran panjang 5 cm, lebar 4 cm dan tinggi 3 cm:', options: ['12 cm³', '60 cm³', '35 cm³', '20 cm³'], answer: 1, explanation: 'Isi padu = 5 × 4 × 3 = 60 cm³.', ref: 'Matematik Thn 5' },
+        { q: 'Kirakan: 12 + 4 × 3 = ? (Gunakan tertib operasi BODMAS)', options: ['48', '24', '19', '36'], answer: 1, explanation: 'Darab diselesaikan dahulu: 4 × 3 = 12, kemudian 12 + 12 = 24.', ref: 'Matematik Thn 5' },
+        { q: '1 dekad bersamaan dengan berapa tahun?', options: ['5 tahun', '10 tahun', '100 tahun', '1 000 tahun'], answer: 1, explanation: '1 dekad = 10 tahun; 1 abad = 100 tahun.', ref: 'Matematik Thn 5' },
+      ],
+    },
+    6: {
+      topic: 'Nombor Perdana, Nisbah, Koordinat & Kebarangkalian',
+      ref: 'Buku Teks Matematik Thn 6 (DBP)',
+      questions: [
+        { q: 'Manakah antara nombor berikut ialah Nombor Perdana?', options: ['9', '15', '17', '21'], answer: 2, explanation: '17 hanya boleh dibahagi tepat dengan 1 dan dirinya sendiri (17).', ref: 'Matematik Thn 6' },
+        { q: 'Berapakah nombor perpuluhan juta bagi 1 250 000?', options: ['1.25 juta', '12.5 juta', '0.125 juta', '1.025 juta'], answer: 0, explanation: '1 250 000 ÷ 1 000 000 = 1.25 juta.', ref: 'Matematik Thn 6' },
+        { q: 'Sebuah kedai memberi diskaun 15% bagi kasut berharga RM200. Berapakah harga selepas diskaun?', options: ['RM170', 'RM185', 'RM150', 'RM30'], answer: 0, explanation: 'Diskaun = 15% × 200 = RM30. Harga baharu = RM200 - RM30 = RM170.', ref: 'Matematik Thn 6' },
+        { q: 'Nisbah bilangan guli merah kepada biru ialah 2 : 5. Jika ada 10 biji guli merah, berapakah bilangan guli biru?', options: ['15 biji', '25 biji', '20 biji', '50 biji'], answer: 1, explanation: '2 bahagian = 10 -> 1 bahagian = 5 -> 5 bahagian = 25 biji.', ref: 'Matematik Thn 6' },
+        { q: 'Dalam sistem koordinat, apakah koordinat bagi titik asalan (Origin)?', options: ['(1, 1)', '(0, 0)', '(0, 1)', '(1, 0)'], answer: 1, explanation: 'Titik asalan berada pada persilangan paksi-x dan paksi-y iaitu (0, 0).', ref: 'Matematik Thn 6' },
+        { q: 'Apakah maksud kebolehjadian "Pasti berlaku" dalam kebarangkalian?', options: ['Peristiwa yang mustahil', 'Peristiwa yang 100% akan berlaku (seperti matahari terbit di timur)', 'Sama kemungkinan', 'Kecil kemungkinan'], answer: 1, explanation: 'Peristiwa yang pasti berlaku sentiasa benar.', ref: 'Matematik Thn 6' },
+      ],
+    },
+  },
+
+  sains: {
+    1: {
+      topic: 'Benda Hidup, Deria Manusia, Tumbuhan & Magnet',
+      ref: 'Buku Teks Sains Thn 1 SK (DBP)',
+      questions: [
+        { q: 'Manakah antara berikut merupakan benda hidup?', options: ['Kerusi', 'Pokok bunga', 'Batu', 'Pensel'], answer: 1, explanation: 'Benda hidup (manusia, haiwan, tumbuhan) bernafas, memerlukan air/makanan, membesar dan membiak.', ref: 'Sains Thn 1 SK' },
+        { q: 'Organ deria manakah yang digunakan untuk mendengar?', options: ['Mata', 'Telinga', 'Hidung', 'Lidah'], answer: 1, explanation: 'Telinga ialah organ deria pendengaran.', ref: 'Sains Thn 1 SK' },
+        { q: 'Bahagian tumbuhan manakah yang menyerap air dan nutrien daripada tanah?', options: ['Daun', 'Akar', 'Bunga', 'Buah'], answer: 1, explanation: 'Akar menyerap air dan garam mineral serta mencengkam tanah.', ref: 'Sains Thn 1 SK' },
+        { q: 'Apakah dua kutub yang terdapat pada sebatang magnet?', options: ['Kutub Timur dan Barat', 'Kutub Utara dan Kutub Selatan', 'Kutub Atas dan Bawah', 'Kutub Panas dan Sejuk'], answer: 1, explanation: 'Setiap magnet mempunyai Kutub Utara (N) dan Kutub Selatan (S).', ref: 'Sains Thn 1 SK' },
+        { q: 'Apakah yang berlaku apabila dua kutub magnet yang SAMA didekatkan?', options: ['Menarik antara satu sama lain', 'Menolak antara satu sama lain', 'Melekat kuat', 'Tiada kesan'], answer: 1, explanation: 'Kutub sama menolak; kutub berlainan menarik.', ref: 'Sains Thn 1 SK' },
+        { q: 'Bahan manakah yang dapat menyerap air dengan baik?', options: ['Kepingan plastik', 'Tuala kapas / Span', 'Kaca', 'Sudu besi'], answer: 1, explanation: 'Kapas dan span adalah bahan yang menyerap air.', ref: 'Sains Thn 1 SK' },
+      ],
+    },
+    2: {
+      topic: 'Tumbesaran Manusia, Haiwan, Campuran & Litar Elektrik',
+      ref: 'Buku Teks Sains Thn 2 SK (DBP)',
+      questions: [
+        { q: 'Bagaimanakah katak membiak?', options: ['Melahirkan anak', 'Bertelur', 'Melalui spora', 'Melalui keratan batang'], answer: 1, explanation: 'Katak bertelur di dalam air.', ref: 'Sains Thn 2 SK' },
+        { q: 'Apakah keperluan asas tumbuhan untuk membesar dengan sihat?', options: ['Air, udara dan cahaya matahari', 'Batu dan pasir sahaja', 'Kegelapan', 'Minyak'], answer: 0, explanation: 'Tumbuhan memerlukan air, udara (karbon dioksida) dan cahaya matahari untuk membuat makanan.', ref: 'Sains Thn 2 SK' },
+        { q: 'Dalam litar elektrik ringkas, apakah fungsi bateri (sel kering)?', options: ['Menyambung wayar', 'Membekalkan tenaga elektrik', 'Mengeluarkan cahaya', 'Memutuskan litar'], answer: 1, explanation: 'Sel kering membekalkan tenaga elektrik dalam litar.', ref: 'Sains Thn 2 SK' },
+        { q: 'Bahan manakah yang merupakan KONDUKTOR elektrik (membolehkan mentol menyala)?', options: ['Pemadam getah', 'Kunci besi / Duit syiling', 'Pembaris plastik', 'Kertas'], answer: 1, explanation: 'Logam seperti besi dan kuprum ialah konduktor elektrik.', ref: 'Sains Thn 2 SK' },
+        { q: 'Apakah kaedah terbaik untuk mengasingkan campuran klip kertas besi dan pasir?', options: ['Menggunakan penapis', 'Menggunakan magnet', 'Melarutkan dalam air', 'Memanaskannya'], answer: 1, explanation: 'Magnet menarik klip kertas besi manakala pasir tertinggal.', ref: 'Sains Thn 2 SK' },
+        { q: 'Mengapakah kita perlu melihat di tempat yang terang ketika membaca?', options: ['Kerana cahaya membolehkan mata kita melihat dengan jelas dan mengelakkan kerosakan mata', 'Supaya buku panas', 'Supaya mengantuk', 'Tiada sebab'], answer: 0, explanation: 'Cahaya diperlukan untuk melihat objek.', ref: 'Sains Thn 2 SK' },
+      ],
+    },
+    3: {
+      topic: 'Gigi Manusia, Tabiat Makan Haiwan, Ketumpatan & Sistem Suria',
+      ref: 'Buku Teks Sains Thn 3 KSSR Semakan (DBP)',
+      questions: [
+        { q: 'Apakah jenis gigi manusia yang berfungsi untuk memotong makanan?', options: ['Gigi geraham', 'Gigi kacip', 'Gigi taring', 'Gigi bongsu'], answer: 1, explanation: 'Gigi kacip (memotong), gigi taring (mengoyak), gigi geraham (melumatkan).', ref: 'Sains Thn 3 SK' },
+        { q: 'Haiwan yang makan daging sahaja (seperti harimau dan helang) dikelaskan sebagai:', options: ['Herbivor', 'Karnivor', 'Omnivor', 'Pengeluar'], answer: 1, explanation: 'Herbivor (tumbuhan), Karnivor (haiwan lain), Omnivor (tumbuhan dan haiwan).', ref: 'Sains Thn 3 SK' },
+        { q: 'Mengapakah sebiji gabus terapung di atas air manakala sebiji batu tenggelam?', options: ['Gabus kurang tumpat daripada air, manakala batu lebih tumpat daripada air', 'Gabus lebih berat', 'Air menolak gabus kerana warnanya', 'Batu diperbuat daripada kayu'], answer: 0, explanation: 'Objek kurang tumpat daripada air akan timbul; yang lebih tumpat akan tenggelam.', ref: 'Sains Thn 3 SK' },
+        { q: 'Apakah pusat bagi Sistem Suria kita?', options: ['Bumi', 'Matahari', 'Bulan', 'Planet Marikh'], answer: 1, explanation: 'Matahari ialah bintang di pusat Sistem Suria yang dikelilingi 8 buah planet.', ref: 'Sains Thn 3 SK' },
+        { q: 'Berapakah bilangan planet di dalam Sistem Suria?', options: ['7 planet', '8 planet', '9 planet', '10 planet'], answer: 1, explanation: '8 planet: Utarid, Zuhrah, Bumi, Marikh, Musytari, Zuhal, Uranus, Neptun.', ref: 'Sains Thn 3 SK' },
+        { q: 'Bagaimanakah pokok paku pakis dan cendawan membiak?', options: ['Melalui biji benih', 'Melalui spora', 'Melalui daun', 'Melalui batang bawah tanah'], answer: 1, explanation: 'Tumbuhan tidak berbunga seperti paku pakis membiak melalui spora.', ref: 'Sains Thn 3 SK' },
+      ],
+    },
+    4: {
+      topic: 'Pernafasan, Fotosintesis, Cahaya, Bunyi & Tenaga',
+      ref: 'Buku Teks Sains Thn 4 KSSR Semakan (DBP)',
+      questions: [
+        { q: 'Apakah organ pernafasan utama bagi manusia dan ikan?', options: ['Peparu (manusia) dan Insang (ikan)', 'Kulit lembap untuk kedua-duanya', 'Trakea untuk manusia', 'Insang untuk manusia'], answer: 0, explanation: 'Manusia bernafas melalui peparu; ikan bernafas melalui insang.', ref: 'Sains Thn 4' },
+        { q: 'Apakah proses tumbuhan membuat makanannya sendiri menggunakan cahaya matahari?', options: ['Respirasi', 'Fotosintesis', 'Penyejatan', 'Penyerapan'], answer: 1, explanation: 'Fotosintesis menukar air + karbon dioksida dengan bantuan cahaya matahari & klorofil menjadi glukosa dan oksigen.', ref: 'Sains Thn 4' },
+        { q: 'Bagaimanakah bayang-bayang terbentuk?', options: ['Apabila cahaya dihalang oleh objek legap', 'Apabila cahaya menembusi kaca jernih', 'Apabila lampu dipadamkan', 'Apabila bunyi dipantulkan'], answer: 0, explanation: 'Cahaya bergerak lurus; apabila dihalang objek legap, bayang-bayang terbentuk.', ref: 'Sains Thn 4' },
+        { q: 'Bagaimanakah bunyi dihasilkan?', options: ['Melalui getaran objek', 'Melalui cahaya', 'Melalui magnet', 'Melalui bayang-bayang'], answer: 0, explanation: 'Bunyi terhasil daripada getaran dan bergerak ke semua arah.', ref: 'Sains Thn 4' },
+        { q: 'Manakah antara berikut sumber tenaga yang BOLEH diperbaharui?', options: ['Petroleum', 'Tenaga suria (matahari) dan angin', 'Arang batu', 'Gas asli'], answer: 1, explanation: 'Tenaga suria, angin dan hidro tidak akan habis dan mesra alam.', ref: 'Sains Thn 4' },
+        { q: 'Apakah daya tarikan yang menyebabkan semua objek jatuh ke bawah ke arah Bumi?', options: ['Daya geseran', 'Daya graviti Bumi', 'Daya magnet', 'Daya elektrik'], answer: 1, explanation: 'Graviti Bumi menarik objek ke arah pusat Bumi.', ref: 'Sains Thn 4' },
+      ],
+    },
+    5: {
+      topic: 'Sistem Rangka, Peredaran Darah, Elektrik & Fasa Bulan',
+      ref: 'Buku Teks Sains Thn 5 (DBP)',
+      questions: [
+        { q: 'Apakah fungsi utama jantung dalam sistem peredaran darah manusia?', options: ['Mencerna makanan', 'Mengepam darah ke seluruh badan', 'Menghasilkan oksigen', 'Mengawal suhu'], answer: 1, explanation: 'Jantung mengepam darah beroksigen ke seluruh badan dan darah terdeoksigen ke peparu.', ref: 'Sains Thn 5' },
+        { q: 'Apakah perbezaan litar bersiri dan litar selari?', options: ['Dalam litar selari, jika satu mentol rosak, mentol lain masih menyala', 'Litar bersiri tidak guna wayar', 'Litar selari hanya ada 1 laluan arus', 'Tiada perbezaan'], answer: 0, explanation: 'Litar selari mempunyai lebih daripada satu laluan arus elektrik.', ref: 'Sains Thn 5' },
+        { q: 'Pada suhu berapakah air tulen mendidih dan membeku?', options: ['Mendidih 100°C, Membeku 0°C', 'Mendidih 50°C, Membeku 10°C', 'Mendidih 80°C, Membeku 5°C', 'Mendidih 120°C, Membeku -10°C'], answer: 0, explanation: 'Takat didih air ialah 100°C dan takat beku ialah 0°C.', ref: 'Sains Thn 5' },
+        { q: 'Apakah proses perubahan jirim daripada cecair kepada gas apabila dipanaskan?', options: ['Pembekuan', 'Penyejatan / Pendidihan', 'Kondensasi', 'Peleburan'], answer: 1, explanation: 'Cecair berubah menjadi wap air (gas) melalui penyejatan atau pendidihan.', ref: 'Sains Thn 5' },
+        { q: 'Mengapakah besi mudah berkarat apabila terdedah di luar rumah?', options: ['Kerana bertindak balas dengan air dan udara (oksigen)', 'Kerana terkena cahaya bulan', 'Kerana terlalu sejuk', 'Kerana dicat'], answer: 0, explanation: 'Kehadiran air dan oksigen menyebabkan pengaratan pada besi.', ref: 'Sains Thn 5' },
+        { q: 'Apakah yang menyebabkan terjadinya fasa-fasa Bulan?', options: ['Bulan beredar mengelilingi Bumi', 'Bumi berhenti berputar', 'Bulan bertukar bentuk fizikalnya', 'Matahari padam'], answer: 0, explanation: 'Peredaran Bulan mengelilingi Bumi menyebabkan bahagian bercahaya yang dilihat berubah-ubah.', ref: 'Sains Thn 5' },
+      ],
+    },
+    6: {
+      topic: 'Mikroorganisma, Kelajuan, Pengawetan Makanan & Mesin Ringkas',
+      ref: 'Buku Teks Sains Thn 6 (DBP)',
+      questions: [
+        { q: 'Apakah jenis mikroorganisma yang digunakan untuk menaikkan adunan roti dan membuat tapai?', options: ['Virus', 'Yis (sejenis kulat / fungi)', 'Protozoa', 'Alga'], answer: 1, explanation: 'Yis bernafas dan membebaskan karbon dioksida yang membuatkan roti gebu.', ref: 'Sains Thn 6' },
+        { q: 'Apakah formula untuk mengira Kelajuan?', options: ['Kelajuan = Jarak × Masa', 'Kelajuan = Jarak ÷ Masa', 'Kelajuan = Masa ÷ Jarak', 'Kelajuan = Berat × Tinggi'], answer: 1, explanation: 'Kelajuan ialah jarak yang dilalui dalam satu unit masa (Jarak ÷ Masa).', ref: 'Sains Thn 6' },
+        { q: 'Mengapakah kaedah pengetinan dan pengeringan dapat mengawet makanan lebih lama?', options: ['Kerana mikroorganisma tidak dapat hidup atau membiak tanpa air dan udara/suhu sesuai', 'Kerana tin sangat cantik', 'Kerana makanan menjadi keras seperti batu', 'Tiada sebab'], answer: 0, explanation: 'Pengawetan membantutkan pertumbuhan bakteria dan kulat.', ref: 'Sains Thn 6' },
+        { q: 'Manakah antara berikut contoh mesin ringkas jenis Tuas?', options: ['Gunting dan Playar', 'Skru', 'Takal', 'Roda dan gandar'], answer: 0, explanation: 'Gunting mempunyai fulkrum, beban dan daya — ia adalah tuas.', ref: 'Sains Thn 6' },
+        { q: 'Apakah kesan buruk pembuangan bahan buangan tidak terbiodegradasi seperti plastik ke dalam laut?', options: ['Mencemarkan alam dan membahayakan hidupan marin', 'Menjadikan laut lebih bersih', 'Menambah ikan', 'Menghasilkan oksigen'], answer: 0, explanation: 'Plastik mengambil masa ratusan tahun untuk mereput dan membunuh hidupan laut.', ref: 'Sains Thn 6' },
+        { q: 'Apakah kejadian alam apabila Bulan berada tepat di antara Matahari dan Bumi?', options: ['Gerhana Bulan', 'Gerhana Matahari', 'Air pasang surut', 'Musim luruh'], answer: 1, explanation: 'Gerhana Matahari berlaku apabila Bulan menghalang cahaya Matahari daripada sampai ke Bumi.', ref: 'Sains Thn 6' },
+      ],
+    },
+  },
+
+  sejarah: {
+    1: {
+      topic: 'Diri Saya, Keluarga & Sekolah',
+      ref: 'Asas Kenegaraan & Sejarah Awal Thn 1',
+      questions: [
+        { q: 'Apakah nama negara kita yang tercinta?', options: ['Indonesia', 'Malaysia', 'Singapura', 'Brunei'], answer: 1, explanation: 'Negara kita ialah Malaysia.', ref: 'Kenegaraan Thn 1' },
+        { q: 'Apakah nama bendera rasmi Malaysia?', options: ['Jalur Gemilang', 'Sang Saka', 'Bintang Timur', 'Merah Putih'], answer: 0, explanation: 'Bendera Malaysia dinamakan Jalur Gemilang.', ref: 'Kenegaraan Thn 1' },
+        { q: 'Apakah lagu kebangsaan Malaysia?', options: ['Negaraku', 'Keranamu Malaysia', 'Jalur Gemilang', 'Tanggal 31'], answer: 0, explanation: 'Lagu kebangsaan Malaysia ialah Negaraku.', ref: 'Kenegaraan Thn 1' },
+        { q: 'Berapakah warna yang terdapat pada Jalur Gemilang?', options: ['3 warna', '4 warna (Merah, Putih, Biru, Kuning)', '5 warna', '2 warna'], answer: 1, explanation: 'Empat warna: Merah, Putih, Biru Tua dan Kuning.', ref: 'Kenegaraan Thn 1' },
+        { q: 'Apakah bunga kebangsaan Malaysia?', options: ['Bunga Mawar', 'Bunga Raya', 'Bunga Melur', 'Bunga Teratai'], answer: 1, explanation: 'Bunga Raya (Hibiscus rosa-sinensis) ialah bunga kebangsaan sejak 1960.', ref: 'Kenegaraan Thn 1' },
+        { q: 'Bilakah Malaysia menyambut Hari Kebangsaan setiap tahun?', options: ['16 September', '31 Ogos', '1 Januari', '1 Mei'], answer: 1, explanation: '31 Ogos 1957 ialah tarikh kemerdekaan Persekutuan Tanah Melayu.', ref: 'Kenegaraan Thn 1' },
+      ],
+    },
+    2: {
+      topic: 'Komuniti, Budaya & Simbol Negara',
+      ref: 'Asas Kenegaraan & Sejarah Awal Thn 2',
+      questions: [
+        { q: 'Berapakah jalur merah dan putih pada Jalur Gemilang?', options: ['12 jalur', '14 jalur', '13 jalur', '10 jalur'], answer: 1, explanation: '14 jalur melambangkan 13 buah negeri dan Wilayah Persekutuan.', ref: 'Kenegaraan Thn 2' },
+        { q: 'Apakah ibu negara Malaysia?', options: ['Putrajaya', 'Kuala Lumpur', 'Johor Bahru', 'George Town'], answer: 1, explanation: 'Kuala Lumpur ialah ibu negara Malaysia, manakala Putrajaya ialah pusat pentadbiran persekutuan.', ref: 'Kenegaraan Thn 2' },
+        { q: 'Apakah bahasa kebangsaan Malaysia?', options: ['Bahasa Inggeris', 'Bahasa Melayu', 'Bahasa Tamil', 'Bahasa Mandarin'], answer: 1, explanation: 'Bahasa Melayu ialah bahasa kebangsaan dan bahasa rasmi negara.', ref: 'Kenegaraan Thn 2' },
+        { q: 'Berapakah prinsip Rukun Negara?', options: ['3 prinsip', '5 prinsip', '6 prinsip', '4 prinsip'], answer: 1, explanation: 'Rukun Negara mempunyai 5 prinsip bermula dengan Kepercayaan kepada Tuhan.', ref: 'Kenegaraan Thn 2' },
+        { q: 'Apakah prinsip Rukun Negara yang pertama?', options: ['Kesetiaan kepada Raja dan Negara', 'Kepercayaan kepada Tuhan', 'Kedaulatan Undang-Undang', 'Keluhuran Perlembagaan'], answer: 1, explanation: 'Prinsip pertama: Kepercayaan kepada Tuhan.', ref: 'Kenegaraan Thn 2' },
+        { q: 'Apakah tarian atau alat muzik tradisional yang terkenal di Malaysia?', options: ['Zapin, Wau dan Kompang', 'Balet', 'Salsa', 'Flamenco'], answer: 0, explanation: 'Zapin, Kompang, Gamelan dan Wau ialah warisan budaya Malaysia.', ref: 'Kenegaraan Thn 2' },
+      ],
+    },
+    3: {
+      topic: 'Warisan Masyarakat Malaysia & Rukun Negara',
+      ref: 'Asas Kenegaraan & Sejarah Awal Thn 3',
+      questions: [
+        { q: 'Bilakah Hari Malaysia disambut setiap tahun?', options: ['31 Ogos', '16 September', '25 Disember', '1 Februari'], answer: 1, explanation: '16 September 1963 ialah tarikh penubuhan Malaysia (gabungan Tanah Melayu, Sabah dan Sarawak).', ref: 'Kenegaraan Thn 3' },
+        { q: 'Apakah gelaran Ketua Negara Malaysia?', options: ['Presiden', 'Yang di-Pertuan Agong', 'Gabenor', 'Perdana Menteri'], answer: 1, explanation: 'Yang di-Pertuan Agong ialah Ketua Utama Negara Malaysia.', ref: 'Kenegaraan Thn 3' },
+        { q: 'Apakah maksud warna kuning pada bulan sabit dan bintang di Jalur Gemilang?', options: ['Keberanian', 'Warna diraja bagi Duli-Duli Yang Maha Mulia Raja-Raja Melayu', 'Kesucian', 'Perpaduan'], answer: 1, explanation: 'Kuning melambangkan kedaulatan Raja-Raja Melayu.', ref: 'Kenegaraan Thn 3' },
+        { q: 'Apakah prinsip Rukun Negara yang kelima?', options: ['Kesopanan dan Kesusilaan', 'Kepercayaan kepada Tuhan', 'Kedaulatan Undang-Undang', 'Keluhuran Perlembagaan'], answer: 0, explanation: 'Prinsip ke-5: Kesopanan dan Kesusilaan.', ref: 'Kenegaraan Thn 3' },
+        { q: 'Apakah mercu tanda terkenal di Kuala Lumpur yang pernah menjadi bangunan tertinggi di dunia?', options: ['Menara Eiffel', 'Menara Berkembar Petronas (KLCC)', 'Menara Pisa', 'Patung Liberty'], answer: 1, explanation: 'Menara Berkembar Petronas ialah ikon kebanggaan Malaysia.', ref: 'Kenegaraan Thn 3' },
+        { q: 'Mengapakah kita perlu menghormati budaya dan perayaan kaum lain di Malaysia?', options: ['Untuk mengekalkan perpaduan, keharmonian dan keamanan negara', 'Kerana terpaksa', 'Supaya dapat cuti sahaja', 'Tiada sebab'], answer: 0, explanation: 'Perpaduan kaum ialah kekuatan utama Malaysia.', ref: 'Kenegaraan Thn 3' },
+      ],
+    },
+    4: {
+      topic: 'Pengenalan Sejarah, Zaman Air Batu & Kesultanan Melayu Melaka',
+      ref: 'Buku Teks Sejarah Thn 4 (DBP)',
+      questions: [
+        { q: 'Apakah sumber sejarah yang merangkumi artifak seperti tembikar, batu bersurat dan syiling lama?', options: ['Sumber lisan', 'Sumber primer (artifak / arkeologi)', 'Akhbar baharu', 'Cerita dongeng'], answer: 1, explanation: 'Artifak dan dokumen asal ialah sumber primer sejarah.', ref: 'Sejarah Thn 4 (DBP), Unit 1' },
+        { q: 'Siapakah pengasas Kerajaan Kesultanan Melayu Melaka sekitar tahun 1400?', options: ['Hang Tuah', 'Parameswara', 'Tun Perak', 'Sultan Alauddin'], answer: 1, explanation: 'Parameswara berasal dari Palembang dan mengasaskan Melaka.', ref: 'Sejarah Thn 4 (DBP)' },
+        { q: 'Mengapakah Parameswara menamakan tempat tersebut sebagai "Melaka"?', options: ['Sempena nama pokok Melaka tempat baginda berehat sambil melihat pelanduk menendang anjing perburuan', 'Sempena nama sungai di Pahang', 'Sempena nama kapal dagang', 'Sempena nama raja Siam'], answer: 0, explanation: 'Peristiwa pelanduk putih menendang anjing perburuan di bawah pokok Melaka menjadi asal nama Melaka.', ref: 'Sejarah Thn 4 (DBP)' },
+        { q: 'Siapakah Bendahara Melaka yang sangat bijaksana dan menjadi tulang belakang kegemilangan Melaka?', options: ['Tun Perak', 'Hang Jebat', 'Si Kitol', 'Raja Mendeliar'], answer: 0, explanation: 'Bendahara Tun Perak berkhidmat di bawah empat orang Sultan Melaka dan meluaskan empayar Melaka.', ref: 'Sejarah Thn 4 (DBP)' },
+        { q: 'Siapakah Laksamana Melaka yang terkenal dengan kesetiaan dan kehebatan ilmu persilatan?', options: ['Hang Tuah', 'Tun Mutahir', 'Parameswara', 'Megat Iskandar'], answer: 0, explanation: 'Laksamana Hang Tuah menjaga keselamatan perairan Selat Melaka.', ref: 'Sejarah Thn 4 (DBP)' },
+        { q: 'Apakah zaman prasejarah yang menyaksikan manusia mula mencipta alat batu kasar dan hidup berpindah-randah?', options: ['Zaman Paleolitik', 'Zaman Neolitik', 'Zaman Logam', 'Zaman Moden'], answer: 0, explanation: 'Zaman Paleolitik ialah zaman prasejarah paling awal.', ref: 'Sejarah Thn 4 (DBP)' },
+      ],
+    },
+    5: {
+      topic: 'Institusi Raja, Penjajahan & Perjuangan Kemerdekaan',
+      ref: 'Buku Teks Sejarah Thn 5 (DBP)',
+      questions: [
+        { q: 'Apakah kuasa Eropah pertama yang menawan Kota Melaka pada tahun 1511?', options: ['British', 'Portugis (pimpinan Alfonso de Albuquerque)', 'Belanda', 'Jepun'], answer: 1, explanation: 'Portugis menawan Melaka pada tahun 1511, diikuti Belanda (1641) dan British.', ref: 'Sejarah Thn 5 (DBP)' },
+        { q: 'Siapakah tokoh pejuang tempatan di Pahang yang menentang campur tangan British?', options: ['Mat Kilau dan Dato’ Bahaman', 'Rentap', 'Tok Janggut', 'Mat Salleh'], answer: 0, explanation: 'Dato’ Bahaman, Mat Kilau dan Tok Gajah memimpin penentangan di Pahang.', ref: 'Sejarah Thn 5 (DBP)' },
+        { q: 'Di negeri manakah Tok Janggut bangkit menentang British pada tahun 1915?', options: ['Terengganu', 'Kelantan (Pasir Puteh)', 'Kedah', 'Perak'], answer: 1, explanation: 'Tok Janggut (Haji Mat Hassan) menentang sistem cukai British di Pasir Puteh, Kelantan.', ref: 'Sejarah Thn 5 (DBP)' },
+        { q: 'Siapakah Bapa Kemerdekaan Malaysia yang mengetuai rombongan merdeka ke London?', options: ['Tun Abdul Razak', 'Tunku Abdul Rahman Putra Al-Haj', 'Tun Hussein Onn', 'Tun Tan Cheng Lock'], answer: 1, explanation: 'Tunku Abdul Rahman melaungkan "Merdeka!" sebanyak 7 kali di Stadium Merdeka pada 31 Ogos 1957.', ref: 'Sejarah Thn 5 (DBP)' },
+        { q: 'Apakah gelaran sistem pentadbiran di mana Raja memerintah berpandukan Perlembagaan negara?', options: ['Raja Mutlak', 'Raja Berperlembagaan', 'Republik', 'Diktator'], answer: 1, explanation: 'Malaysia mengamalkan sistem Raja Berperlembagaan dan Demokrasi Berparlimen.', ref: 'Sejarah Thn 5 (DBP)' },
+        { q: 'Apakah agama rasmi (Agama Persekutuan) seperti yang termaktub dalam Perlembagaan Malaysia?', options: ['Agama Islam (dan agama lain bebas diamalkan dengan aman)', 'Tiada agama', 'Agama Buddha', 'Agama Kristian'], answer: 0, explanation: 'Perkara 3 Perlembagaan Persekutuan menetapkan Islam sebagai agama Persekutuan.', ref: 'Sejarah Thn 5 (DBP)' },
+      ],
+    },
+    6: {
+      topic: 'Pembentukan Malaysia, Negeri-Negeri & Pencapaian Negara',
+      ref: 'Buku Teks Sejarah Thn 6 (DBP)',
+      questions: [
+        { q: 'Negeri manakah yang menyertai Persekutuan Tanah Melayu untuk membentuk Malaysia pada 16 September 1963?', options: ['Sabah, Sarawak dan Singapura (keluar pada 1965)', 'Thailand dan Brunei', 'Indonesia', 'Filipina'], answer: 0, explanation: 'Malaysia dibentuk pada 16 September 1963.', ref: 'Sejarah Thn 6 (DBP)' },
+        { q: 'Berapakah jumlah negeri di Malaysia sekarang (tidak termasuk Wilayah Persekutuan)?', options: ['11 negeri', '13 negeri', '14 negeri', '15 negeri'], answer: 1, explanation: 'Malaysia mempunyai 13 buah negeri dan 3 Wilayah Persekutuan (KL, Putrajaya, Labuan).', ref: 'Sejarah Thn 6 (DBP)' },
+        { q: 'Siapakah Perdana Menteri Malaysia yang kedua, yang digelar Bapa Pembangunan?', options: ['Tunku Abdul Rahman', 'Tun Abdul Razak bin Hussein', 'Tun Hussein Onn', 'Tun Dr. Mahathir Mohamad'], answer: 1, explanation: 'Tun Abdul Razak memperkenal FELDA dan Dasar Ekonomi Baru.', ref: 'Sejarah Thn 6 (DBP)' },
+        { q: 'Apakah sukan yang dipopularkan oleh Datuk Lee Chong Wei dan Datuk Nicol David di persada dunia?', options: ['Bola sepak dan Hoki', 'Badminton (Lee Chong Wei) dan Skuasy (Nicol David)', 'Renang', 'Memanah'], answer: 1, explanation: 'Kedua-duanya merupakan legenda sukan negara yang mengharumkan nama Malaysia.', ref: 'Sejarah Thn 6 (DBP)' },
+        { q: 'Apakah fungsi Jata Negara Malaysia?', options: ['Hiasan buku sahaja', 'Lambang rasmi kedaulatan dan identiti Kerajaan Malaysia', 'Logo syarikat swasta', 'Tanda jalan raya'], answer: 1, explanation: 'Jata Negara membawa cogan kata "Bersekutu Bertambah Mutu".', ref: 'Sejarah Thn 6 (DBP)' },
+        { q: 'Apakah tujuan Malaysia menyertai pertubuhan serantau seperti ASEAN?', options: ['Mengekalkan keamanan, kerjasama ekonomi dan persahabatan di Asia Tenggara', 'Memulakan peperangan', 'Menguasai negara jiran', 'Menutup sempadan'], answer: 0, explanation: 'Malaysia ialah antara negara pengasas ASEAN pada tahun 1967.', ref: 'Sejarah Thn 6 (DBP)' },
+      ],
+    },
+  },
+
+  pjpk: {
+    1: {
+      topic: 'Kebersihan Diri, Postur & Pergerakan Asas',
+      ref: 'Buku Teks PJPK Thn 1 SK (DBP)',
+      questions: [
+        { q: 'Berapa kalikah sekurang-kurangnya kita perlu memberus gigi setiap hari?', options: ['Sekali seminggu', '2 kali sehari (pagi dan sebelum tidur)', 'Sebulan sekali', 'Tidak perlu'], answer: 1, explanation: 'Memberus gigi sekurang-kurangnya dua kali sehari mengelakkan kerosakan gigi.', ref: 'PJPK Thn 1 SK' },
+        { q: 'Apakah aktiviti yang perlu dilakukan SEBELUM memulakan senaman atau sukan?', options: ['Memanaskan badan (warm up)', 'Makan makanan berat', 'Tidur', 'Minum air berais banyak'], answer: 0, explanation: 'Memanaskan badan menyediakan otot dan sendi untuk mengelakkan kecederaan.', ref: 'PJPK Thn 1 SK' },
+        { q: 'Manakah antara berikut makanan yang sihat untuk sarapan pagi?', options: ['Gula-gula dan keropok', 'Roti gandum, telur dan susu', 'Minuman berkarbonat', 'Aiskrim sahaja'], answer: 1, explanation: 'Sarapan berkhasiat membekalkan tenaga untuk belajar di sekolah.', ref: 'PJPK Thn 1 SK' },
+        { q: 'Apakah kepentingan mencuci tangan dengan sabun sebelum makan?', options: ['Menghilangkan kotoran dan kuman penyakit', 'Supaya tangan wangi sahaja', 'Membuang masa', 'Menyejukkan tangan'], answer: 0, explanation: 'Mencuci tangan dengan sabun mencegah keracunan makanan dan jangkitan kuman.', ref: 'PJPK Thn 1 SK' },
+        { q: 'Berlari, melompat dan berjalan termasuk dalam pergerakan apa?', options: ['Pergerakan lokomotor', 'Pergerakan bukan lokomotor', 'Senaman tidur', 'Duduk'], answer: 0, explanation: 'Pergerakan lokomotor melibatkan perubahan kedudukan badan dari satu tempat ke tempat lain.', ref: 'PJPK Thn 1 SK' },
+        { q: 'Berapakah jam tidur yang mencukupi bagi kanak-kanak sekolah rendah setiap malam?', options: ['3 jam', '8 hingga 10 jam', '15 jam', '2 jam'], answer: 1, explanation: 'Tidur 8–10 jam membantu tumbesaran dan kecergasan minda.', ref: 'PJPK Thn 1 SK' },
+      ],
+    },
+    2: {
+      topic: 'Piramid Makanan, Keselamatan & Gimnastik Asas',
+      ref: 'Buku Teks PJPK Thn 2 SK (DBP)',
+      questions: [
+        { q: 'Kumpulan makanan manakah yang perlu diambil PALING BANYAK di bahagian tapak Piramid Makanan Malaysia (terkini)?', options: ['Gula dan garam', 'Sayur-sayuran dan buah-buahan', 'Makanan bergoreng', 'Kek dan coklat'], answer: 1, explanation: 'Piramid Makanan Malaysia 2020 meletakkan sayur-sayuran dan buah-buahan di aras paling bawah.', ref: 'PJPK Thn 2 SK' },
+        { q: 'Apakah yang patut dilakukan selepas bersenam untuk menstabilkan degupan jantung?', options: ['Menyejukkan badan (cooling down)', 'Terus baring di atas jalan', 'Berlari lebih laju', 'Menahan nafas'], answer: 0, explanation: 'Regangan ringan (cooling down) membantu otot pulih daripada keletihan.', ref: 'PJPK Thn 2 SK' },
+        { q: 'Jika seorang rakan terjatuh dan luka di padang, apakah tindakan pertama anda?', options: ['Mentertawakannya', 'Memberitahu guru atau orang dewasa dengan segera', 'Menyapu pasir pada luka', 'Membiarkannya'], answer: 1, explanation: 'Maklumkan kepada guru supaya rawatan pertolongan cemas dapat diberi segera.', ref: 'PJPK Thn 2 SK' },
+        { q: 'Membongkok, meregang dan mengilas badan di tempat yang sama ialah pergerakan apa?', options: ['Lokomotor', 'Bukan lokomotor', 'Renang', 'Berbasikal'], answer: 1, explanation: 'Pergerakan bukan lokomotor dilakukan tanpa mengubah kedudukan tapak sokongan.', ref: 'PJPK Thn 2 SK' },
+        { q: 'Apakah kegunaan topi keledar semasa menunggang basikal?', options: ['Hiasan', 'Melindungi kepala daripada kecederaan serius jika terjatuh', 'Mengelak panas sahaja', 'Menambah kelajuan'], answer: 1, explanation: 'Topi keledar melindungi kepala semasa aktiviti berbasikal.', ref: 'PJPK Thn 2 SK' },
+        { q: 'Minuman apakah yang terbaik untuk menggantikan air badan yang hilang melalui peluh?', options: ['Air kosong / Air masak', 'Air sirap manis', 'Air bergas', 'Kopi pekat'], answer: 0, explanation: 'Air kosong menghidratkan badan tanpa kandungan gula berlebihan.', ref: 'PJPK Thn 2 SK' },
+      ],
+    },
+    3: {
+      topic: 'Kapasiti Aerobik, Pertolongan Cemas & Gaya Hidup Sihat',
+      ref: 'Buku Teks PJPK Thn 3 SK (DBP)',
+      questions: [
+        { q: 'Apakah nutrien utama dalam nasi, roti dan mi yang membekalkan tenaga kepada badan?', options: ['Protein', 'Karbohidrat', 'Vitamin', 'Lemak'], answer: 1, explanation: 'Karbohidrat ialah sumber tenaga utama badan.', ref: 'PJPK Thn 3 SK' },
+        { q: 'Apakah fungsi nutrien Protein (daripada ikan, ayam, telur, kekacang)?', options: ['Membina otot dan membaiki tisu badan yang rosak', 'Memberi rasa manis', 'Menyebabkan sakit perut', 'Tiada fungsi'], answer: 0, explanation: 'Protein penting untuk tumbesaran kanak-kanak.', ref: 'PJPK Thn 3 SK' },
+        { q: 'Apakah fungsi beg Peti Pertolongan Cemas (First Aid Kit)?', options: ['Menyimpan alat tulis', 'Menyimpan ubat asas dan pembalut luka untuk rawatan awal kecederaan ringan', 'Menyimpan makanan', 'Menyimpan kasut sukan'], answer: 1, explanation: 'Peti pertolongan cemas wajib ada di sekolah, rumah dan kenderaan.', ref: 'PJPK Thn 3 SK' },
+        { q: 'Apakah kesan buruk merokok dan vape terhadap kesihatan?', options: ['Merosakkan peparu, jantung dan membahayakan orang di sekeliling', 'Menjadikan badan lebih kuat', 'Menyembuhkan batuk', 'Meningkatkan kecergasan'], answer: 0, explanation: 'Rokok dan vape mengandungi bahan kimia beracun dan nikotin yang menyebabkan ketagihan.', ref: 'PJPK Thn 3 SK' },
+        { q: 'Berapa lamakah aktiviti fizikal harian yang disarankan untuk kanak-kanak?', options: ['Sekurang-kurangnya 60 minit sehari (aktiviti sederhana hingga cergas)', '5 minit seminggu', 'Tidak perlu bersenam', '10 jam sehari'], answer: 0, explanation: 'Aktiviti fizikal harian menguatkan jantung, tulang dan emosi.', ref: 'PJPK Thn 3 SK' },
+        { q: 'Bagaimanakah cara menjaga postur duduk yang betul semasa membaca?', options: ['Duduk tegak dengan belakang disokong kerusi dan jarak buku sesuai dari mata', 'Membongkok rapat ke meja', 'Berbaring meniarap', 'Duduk senget'], answer: 0, explanation: 'Postur yang betul mengelakkan sakit tulang belakang dan masalah penglihatan.', ref: 'PJPK Thn 3 SK' },
+      ],
+    },
+    4: {
+      topic: 'Permainan Kategori Serangan, Jaring & Kesihatan Mental',
+      ref: 'Buku Teks PJPK Thn 4 (DBP)',
+      questions: [
+        { q: 'Manakah antara sukan berikut tergolong dalam kategori permainan jaring?', options: ['Bola sepak', 'Badminton dan Bola Tampar', 'Hoki', 'Ragbi'], answer: 1, explanation: 'Badminton, tenis, ping pong dan bola tampar menggunakan jaring pemisah.', ref: 'PJPK Thn 4' },
+        { q: 'Apakah kepentingan mengamalkan semangat kesukanan (sportsmanship)?', options: ['Menghormati pengadil, menerima keputusan menang/kalah dengan terbuka dan bermain secara adil', 'Bergaduh apabila kalah', 'Mencederakan pihak lawan', 'Menipu dalam permainan'], answer: 0, explanation: 'Semangat kesukanan membina sahsiah mulia dan persahabatan.', ref: 'PJPK Thn 4' },
+        { q: 'Bagaimanakah cara menguruskan stres atau tekanan emosi secara sihat?', options: ['Bercerita kepada ibu bapa/guru, bersenam, berdoa dan berehat secukupnya', 'Memukul rakan', 'Menyorokkan masalah dan menangis berpanjangan', 'Tidak makan'], answer: 0, explanation: 'Komunikasi terbuka dan aktiviti riadah membantu menstabilkan emosi.', ref: 'PJPK Thn 4' },
+        { q: 'Penyakit Demam Denggi disebarkan oleh serangga apa?', options: ['Lalat rumah', 'Nyamuk Aedes', 'Semut', 'Lipas'], answer: 1, explanation: 'Nyamuk Aedes membiak di air jernih yang bertakung dan menyebarkan virus denggi.', ref: 'PJPK Thn 4' },
+        { q: 'Apakah maksud "Sentuhan Tidak Selamat"?', options: ['Bersalaman dengan ibu', 'Sentuhan yang membuatkan seseorang berasa tidak selesa, takut, atau menyentuh bahagian sulit tubuh tanpa sebab perubatan', 'Tepukan tahniah di bahu oleh guru', 'Memegang tangan ketika melintas jalan'], answer: 1, explanation: 'Kanak-kanak perlu berkata "TIDAK!", lari ke tempat selamat dan lapor kepada ibu bapa/guru.', ref: 'PJPK Thn 4' },
+        { q: 'Mengapakah kita perlu membaca label tarikh luput sebelum membeli makanan?', options: ['Untuk memastikan makanan selamat dimakan dan tidak menyebabkan keracunan', 'Untuk melihat warna pembungkus', 'Untuk mengira kalori sahaja', 'Tiada tujuan'], answer: 0, explanation: 'Makanan melepasi tarikh luput boleh rosak dan memudaratkan kesihatan.', ref: 'PJPK Thn 4' },
+      ],
+    },
+    5: {
+      topic: 'SEGAK, Olahraga & Pencegahan Penyakit',
+      ref: 'Buku Teks PJPK Thn 5 (DBP)',
+      questions: [
+        { q: 'Apakah singkatan SEGAK dalam ujian kecergasan di sekolah rendah Malaysia?', options: ['Standard Kecergasan Fizikal Kebangsaan untuk Murid Sekolah Malaysia', 'Sukan Emas Guru', 'Senaman Gembira', 'Sistem Gerakan'], answer: 0, explanation: 'SEGAK menilai kecergasan murid melalui Naik Turun Bangku, Tekan Tubi, Ringkuk Tubi Separa dan Jangkauan Melunjur.', ref: 'PJPK Thn 5' },
+        { q: 'Ujian Jangkauan Melunjur dalam SEGAK menguji komponen kecergasan apa?', options: ['Kelajuan', 'Kelenturan (fleksibiliti)', 'Kekuatan tangan', 'Daya tahan kardiovaskular'], answer: 1, explanation: 'Jangkauan melunjur mengukur tahap kelenturan bahagian belakang dan paha.', ref: 'PJPK Thn 5' },
+        { q: 'Apakah teknik rawatan awal R.I.C.E bagi kecederaan terseliuh?', options: ['Rest (Rehat), Ice (Ais), Compression (Balutan), Elevation (Tinggikan bahagian cedera)', 'Run, Jump, Eat, Sleep', 'Read, Inspect, Call, Exit', 'Tiada kaitan'], answer: 0, explanation: 'Prosedur R.I.C.E mengurangkan bengkak dan kesakitan akibat terseliuh.', ref: 'PJPK Thn 5' },
+        { q: 'Apakah contoh penyakit tidak berjangkit yang berpunca daripada gaya hidup kurang sihat?', options: ['Demam selesema', 'Diabetes (Kencing manis) dan Obesiti', 'Demam campak', 'Denggi'], answer: 1, explanation: 'Pemakanan seimbang dan senaman mencegah diabetes, darah tinggi dan obesiti.', ref: 'PJPK Thn 5' },
+        { q: 'Apakah kesan pengambilan alkohol dan dadah?', options: ['Merosakkan otak, hati, hubungan keluarga dan melanggar undang-undang serta hukum agama', 'Menyihatkan tubuh', 'Membantu pelajaran', 'Tiada kesan'], answer: 0, explanation: 'Dadah dan alkohol memusnahkan masa depan dan kesihatan.', ref: 'PJPK Thn 5' },
+        { q: 'Apakah posisi larian pecut yang digunakan ketika bermula di garisan permulaan?', options: ['Gaya dekam (crouch start)', 'Duduk bersila', 'Berdiri membelakangi trek', 'Melompat'], answer: 0, explanation: 'Gaya dekam memberi tolakan awal yang kuat dalam acara lari pecut 100m/200m.', ref: 'PJPK Thn 5' },
+      ],
+    },
+    6: {
+      topic: 'Pengurusan Kecergasan, Keselamatan Jalan Raya & Akil Baligh',
+      ref: 'Buku Teks PJPK Thn 6 (DBP)',
+      questions: [
+        { q: 'Apakah yang dimaksudkan dengan Indeks Jisim Badan (BMI)?', options: ['Ukuran berat badan berbanding ketinggian untuk menilai status berat badan sihat', 'Ukuran kepanjangan kaki', 'Kiraan markah sukan', 'Bilangan langkah sehari'], answer: 0, explanation: 'BMI membantu mengenal pasti sama ada seseorang kurang berat, normal, berlebihan berat atau obes.', ref: 'PJPK Thn 6' },
+        { q: 'Apakah peraturan asas keselamatan semasa melintas jalan raya?', options: ['Gunakan lintasan belang/jejantas, lihat kanan, kiri dan kanan semula sebelum melintas', 'Berlari melulu tanpa melihat', 'Melintas sambil bermain telefon', 'Berjalan di tengah lebuh raya'], answer: 0, explanation: 'Sentiasa peka dan gunakan laluan pejalan kaki yang selamat.', ref: 'PJPK Thn 6' },
+        { q: 'Apakah perubahan fizikal dan emosi normal apabila remaja memasuki fasa akil baligh?', options: ['Pertumbuhan ketinggian pesat, perubahan suara/badan dan memerlukan penjagaan kebersihan diri lebih teliti', 'Berhenti membesar', 'Tidak perlu mandi', 'Semua perubahan adalah penyakit'], answer: 0, explanation: 'Fasa baligh adalah proses semula jadi menuju kedewasaan yang memerlukan ilmu dan kebersihan diri.', ref: 'PJPK Thn 6' },
+        { q: 'Apakah jenis aktiviti yang paling baik untuk menguatkan daya tahan kardiovaskular (jantung & peparu)?', options: ['Berjoging, berenang dan berbasikal secara berkala', 'Menonton televisyen 5 jam', 'Duduk bermain telefon', 'Tidur sepanjang hari'], answer: 0, explanation: 'Senaman aerobik meningkatkan kecekapan jantung dan peparu.', ref: 'PJPK Thn 6' },
+        { q: 'Mengapakah kita perlu berkata "TIDAK" kepada pengaruh rakan sebaya yang negatif?', options: ['Untuk melindungi keselamatan diri, maruah keluarga dan masa depan yang cemerlang', 'Kerana tidak suka berkawan', 'Supaya tidak keluar rumah', 'Tiada sebab'], answer: 0, explanation: 'Rakan yang baik mengajak ke arah kebaikan dan kejayaan.', ref: 'PJPK Thn 6' },
+        { q: 'Apakah maksud "Konflik" dan cara menyelesaikannya secara positif?', options: ['Perselisihan faham; diselesaikan dengan bertenang, mendengar dan berunding secara hormat', 'Pergaduhan fizikal', 'Memulaukan rakan', 'Menjerit'], answer: 0, explanation: 'Komunikasi berhemah menyelesaikan masalah tanpa keganasan.', ref: 'PJPK Thn 6' },
+      ],
+    },
+  },
+
+  seni: {
+    1: {
+      topic: 'Warna Asas, Garisan & Nyanyian Lagu Negaraku',
+      ref: 'Buku Teks Pendidikan Kesenian Thn 1 (DBP)',
+      questions: [
+        { q: 'Apakah tiga Warna Asas (Warna Primer)?', options: ['Merah, Biru dan Kuning', 'Hijau, Ungu dan Jingga', 'Hitam, Putih dan Kelabu', 'Merah jambu, Coklat dan Emas'], answer: 0, explanation: 'Merah, Biru dan Kuning ialah warna asas yang tidak terhasil daripada campuran warna lain.', ref: 'Kesenian Thn 1' },
+        { q: 'Apakah warna sekunder yang terhasil apabila warna Merah dicampur dengan warna Kuning?', options: ['Hijau', 'Jingga (Oren)', 'Ungu', 'Biru'], answer: 1, explanation: 'Merah + Kuning = Jingga.', ref: 'Kesenian Thn 1' },
+        { q: 'Apakah sikap yang betul ketika menyanyikan lagu "Negaraku"?', options: ['Berdiri tegak, kedua tangan di sisi dan menyanyi dengan penuh semangat', 'Berbual dengan rakan', 'Duduk di kerusi', 'Berjalan-jalan'], answer: 0, explanation: 'Berdiri tegak tanda menghormati lagu kebangsaan negara.', ref: 'Kesenian Thn 1' },
+        { q: 'Manakah antara berikut merupakan contoh garisan?', options: ['Garisan lurus, beralun, zig-zag dan berlingkar', 'Bola sepak', 'Air minum', 'Bunyi loceng'], answer: 0, explanation: 'Garisan ialah unsur seni paling asas dalam lukisan.', ref: 'Kesenian Thn 1' },
+        { q: 'Apakah bahan yang digunakan untuk menghasilkan lukisan teknik capan?', options: ['Cap tapak tangan, pelepah pisang atau daun yang disapu warna air', 'Gunting sahaja', 'Gam sahaja', 'Kain perca'], answer: 0, explanation: 'Capan menggunakan bahan semula jadi atau objek untuk mengecap corak.', ref: 'Kesenian Thn 1' },
+        { q: 'Apakah maksud "Tempo" dalam muzik?', options: ['Kelajuan sesuatu lagu (cepat atau lambat)', 'Warna baju penyanyi', 'Nama alat muzik', 'Tajuk lagu'], answer: 0, explanation: 'Tempo menentukan sama ada lagu dimainkan dengan laju atau perlahan.', ref: 'Kesenian Thn 1' },
+      ],
+    },
+    2: {
+      topic: 'Warna Sekunder, Teknik Lipatan & Alat Perkusi',
+      ref: 'Buku Teks Pendidikan Kesenian Thn 2 (DBP)',
+      questions: [
+        { q: 'Apakah warna yang terhasil apabila Biru dicampur dengan Kuning?', options: ['Ungu', 'Hijau', 'Jingga', 'Hitam'], answer: 1, explanation: 'Biru + Kuning = Hijau.', ref: 'Kesenian Thn 2' },
+        { q: 'Apakah warna yang terhasil apabila Merah dicampur dengan Biru?', options: ['Hijau', 'Ungu', 'Jingga', 'Kuning'], answer: 1, explanation: 'Merah + Biru = Ungu.', ref: 'Kesenian Thn 2' },
+        { q: 'Seni lipatan kertas dari Jepun yang membentuk burung atau bot dikenali sebagai:', options: ['Batik', 'Origami', 'Mozek', 'Tenunan'], answer: 1, explanation: 'Origami ialah seni melipat kertas tanpa menggunakan gam atau gunting.', ref: 'Kesenian Thn 2' },
+        { q: 'Manakah antara berikut ialah alat muzik perkusi?', options: ['Kastanet, Tamborin dan Kerincing', 'Biola', 'Seruling', 'Gitar'], answer: 0, explanation: 'Alat perkusi dimainkan dengan cara diketuk, digoncang atau dipalu.', ref: 'Kesenian Thn 2' },
+        { q: 'Apakah maksud "Dinamik" (kuat dan lembut) dalam nyanyian?', options: ['Tahap kelantangan suara atau bunyi muzik (forte = kuat, piano = lembut)', 'Jenis tarian', 'Warna kertas lukisan', 'Panjang lagu'], answer: 0, explanation: 'Dinamik memberi emosi dan keindahan pada persembahan muzik.', ref: 'Kesenian Thn 2' },
+        { q: 'Teknik menampal cebisan kertas warna secara bersebelahan dengan ruang kecil tanpa bertindih dipanggil:', options: ['Catan', 'Mozek', 'Cetakan', 'Anyaman'], answer: 1, explanation: 'Mozek ialah susunan kepingan bahan yang tidak bertindih untuk membentuk gambar.', ref: 'Kesenian Thn 2' },
+      ],
+    },
+    3: {
+      topic: 'Kraf Tradisional (Batik & Anyaman) & Rekoder',
+      ref: 'Buku Teks Pendidikan Kesenian Thn 3 SK (DBP)',
+      questions: [
+        { q: 'Apakah alat khas yang digunakan untuk melukis corak lilin panas di atas kain batik tulis?', options: ['Berus gigi', 'Canting', 'Pembaris', 'Pensel warna'], answer: 1, explanation: 'Canting digunakan untuk melakar corak lilin pada kain batik.', ref: 'Kesenian Thn 3 SK' },
+        { q: 'Apakah bahan semula jadi yang biasa digunakan untuk membuat tikar anyaman tradisional?', options: ['Daun mengkuang atau daun pandan', 'Plastik keras', 'Kaca', 'Besi'], answer: 0, explanation: 'Daun mengkuang dan buluh sering digunakan dalam seni anyaman Malaysia.', ref: 'Kesenian Thn 3 SK' },
+        { q: 'Bagaimanakah alat muzik Rekoder dimainkan?', options: ['Dipetik talinya', 'Ditiup sambil menutup lubang jari mengikut not muzik', 'Diketuk dengan kayu', 'Digoncang'], answer: 1, explanation: 'Rekoder ialah alat tiupan yang diajar di sekolah rendah.', ref: 'Kesenian Thn 3 SK' },
+        { q: 'Apakah maksud "Kolaj" dalam seni visual?', options: ['Menampal dan menindih pelbagai bahan seperti kertas warna, kain dan bijirin untuk membentuk karya', 'Mewarna dengan pensel sahaja', 'Membentuk tanah liat', 'Melukis garis lurus'], answer: 0, explanation: 'Kolaj menggabungkan pelbagai bahan secara tampalan bertindih.', ref: 'Kesenian Thn 3 SK' },
+        { q: 'Tarian tradisional Melayu yang terkenal di Johor dengan iringan gambus dan marwas ialah:', options: ['Zapin', 'Sumazau', 'Ngajat', 'Bhangra'], answer: 0, explanation: 'Tarian Zapin amat terkenal di negeri Johor.', ref: 'Kesenian Thn 3 SK' },
+        { q: 'Apakah tiga not asas yang mula dipelajari pada Rekoder?', options: ['Not B, A dan G', 'Not X, Y dan Z', 'Not 1, 2 dan 3', 'Tiada not'], answer: 0, explanation: 'Murid mula belajar penjarian not B, A dan G menggunakan tangan kiri di bahagian atas rekoder.', ref: 'Kesenian Thn 3 SK' },
+      ],
+    },
+    4: {
+      topic: 'Catan, Wau Bulan, Tembikar & Not Muzik',
+      ref: 'Buku Teks Pendidikan Kesenian / PSV Thn 4 (DBP)',
+      questions: [
+        { q: 'Apakah negeri di Malaysia yang terkenal dengan seni kraf Wau Bulan dan Batik?', options: ['Kelantan', 'Perlis', 'Melaka', 'Sabah'], answer: 0, explanation: 'Kelantan dan Terengganu terkenal dengan warisan Wau Bulan serta batik.', ref: 'PSV Thn 4' },
+        { q: 'Apakah bahan utama untuk membuat tembikar tradisional seperti Labu Sayong di Perak?', options: ['Tanah liat', 'Pasir pantai', 'Simen', 'Kertas'], answer: 0, explanation: 'Labu Sayong diperbuat daripada tanah liat yang dibentuk dan dibakar.', ref: 'PSV Thn 4' },
+        { q: 'Apakah nilai bagi not "Krocet" dalam teori muzik?', options: ['1 kiraan (ketukan)', '2 kiraan', '4 kiraan', '1/2 kiraan'], answer: 0, explanation: 'Krocet = 1 kiraan, Minim = 2 kiraan, Semibrif = 4 kiraan.', ref: 'Muzik Thn 4' },
+        { q: 'Apakah maksud "Poster" dalam bidang grafik?', options: ['Karya seni yang menggabungkan gambar dan teks ringkas untuk menyampaikan mesej atau kempen', 'Lukisan pemandangan tanpa teks', 'Arca batu', 'Tembikar'], answer: 0, explanation: 'Poster digunakan untuk memberi maklumat seperti kempen kebersihan atau hari sukan.', ref: 'PSV Thn 4' },
+        { q: 'Apakah maksud "Warna Sejuk" dalam roda warna?', options: ['Biru, Hijau dan Ungu (memberi rasa tenang dan damai)', 'Merah dan Kuning', 'Jingga terang', 'Emas'], answer: 0, explanation: 'Warna panas (merah, jingga, kuning) memberi tenaga; warna sejuk (biru, hijau, ungu) memberi ketenangan.', ref: 'PSV Thn 4' },
+        { q: 'Apakah nama garis lima selari tempat menulis not muzik?', options: ['Baluk (Stave)', 'Grid', 'Graf', 'Jalur'], answer: 0, explanation: 'Not muzik ditulis di atas 5 garis selari yang dipanggil Baluk.', ref: 'Muzik Thn 4' },
+      ],
+    },
+    5: {
+      topic: 'Seni Arca, Tenunan Songket & Harmoni Muzik',
+      ref: 'Buku Teks Pendidikan Seni Visual Thn 5 (DBP)',
+      questions: [
+        { q: 'Apakah perbezaan karya 2 Dimensi (2D) dan 3 Dimensi (3D)?', options: ['Karya 3D mempunyai isi padu dan boleh dilihat dari pelbagai sudut (cth: arca/tembikar), 2D hanya permukaan rata', '2D lebih berat', '3D tiada bentuk', 'Tiada perbezaan'], answer: 0, explanation: 'Lukisan/catan ialah 2D, manakala arca dan tembikar ialah 3D.', ref: 'PSV Thn 5' },
+        { q: 'Apakah ciri istimewa kain tenunan tradisional "Songket"?', options: ['Ditenun menggunakan benang emas atau perak yang bercorak mewah', 'Dilukis dengan krayon', 'Diperbuat daripada kertas', 'Tiada corak'], answer: 0, explanation: 'Songket ialah kain tenunan warisan diraja dan majlis rasmi Melayu.', ref: 'PSV Thn 5' },
+        { q: 'Apakah maksud teknik "Montaj" dalam seni visual?', options: ['Menghasilkan gubahan gambar baharu dengan memotong dan mencantum gambar-gambar sedia ada (majalah/digital)', 'Mewarna dengan cat minyak', 'Mengukir kayu', 'Melipat kertas'], answer: 0, explanation: 'Montaj mencantumkan pelbagai imej bertema menjadi satu komposisi.', ref: 'PSV Thn 5' },
+        { q: 'Apakah nama tradisional bagi alat muzik Gong kecil dalam ensembel Gamelan/Caklempong?', options: ['Bonang / Caklempong', 'Piano', 'Saksofon', 'Trompet'], answer: 0, explanation: 'Caklempong terkenal di Negeri Sembilan dan dimainkan secara berkumpulan.', ref: 'Muzik Thn 5' },
+        { q: 'Apakah prinsip rekaan "Imbangan Simetri"?', options: ['Susunan unsur seni yang sama atau sepadan di sebelah kiri dan kanan', 'Susunan bercelaru', 'Satu warna sahaja', 'Garisan terputus'], answer: 0, explanation: 'Imbangan simetri memberikan kestabilan visual seperti corak kupu-kupu atau wau.', ref: 'PSV Thn 5' },
+        { q: 'Apakah maksud "Pualaman" dalam bidang membuat corak?', options: ['Teknik menghasilkan corak seperti batu marmar menggunakan cat minyak/berasaskan minyak di atas permukaan air', 'Melukis dengan pensel arang', 'Menjahit butang', 'Menggunting'], answer: 0, explanation: 'Pualaman (marbling) menghasilkan corak abstrak yang unik pada kertas.', ref: 'PSV Thn 5' },
+      ],
+    },
+    6: {
+      topic: 'Tekat, Ukiran Kayu, Reka Bentuk & Persembahan Muzik',
+      ref: 'Buku Teks Pendidikan Seni Thn 6 (DBP)',
+      questions: [
+        { q: 'Apakah seni kraf sulaman benang emas timbul di atas kain baldu yang terkenal di Perak?', options: ['Seni Tekat (Tekat Benang Emas)', 'Batik Blok', 'Tembikar', 'Anyaman rotan'], answer: 0, explanation: 'Seni Tekat menggunakan benang emas di atas kain baldu berlapikkan mempulur.', ref: 'PSV Thn 6' },
+        { q: 'Apakah motif yang sering digunakan dalam ukiran kayu tradisional Melayu?', options: ['Flora (tumbuhan seperti bunga ketumbit, sulur kacang), kaligrafi dan geometri', 'Gambar kenderaan moden', 'Watak kartun asing', 'Bangunan pencakar langit'], answer: 0, explanation: 'Ukiran Melayu berpandukan falsafah alam semula jadi dan nilai Islam.', ref: 'PSV Thn 6' },
+        { q: 'Apakah maksud "Stensilan" dalam teknik cetakan?', options: ['Mewarna melalui ruang tebukan (lubang corak) pada kepingan kertas/plastik untuk menghasilkan imej berulang', 'Melukis bebas', 'Membentuk tanah liat', 'Menyanyi'], answer: 0, explanation: 'Stensil membolehkan corak yang sama dicetak berulang kali dengan kemas.', ref: 'PSV Thn 6' },
+        { q: 'Apakah nilai bagi not "Minim" dan "Semibrif"?', options: ['Minim = 2 kiraan, Semibrif = 4 kiraan', 'Minim = 1 kiraan, Semibrif = 2 kiraan', 'Kedua-duanya 3 kiraan', 'Minim = 8 kiraan'], answer: 0, explanation: 'Semibrif (4), Minim (2), Krocet (1), Kuaver (1/2).', ref: 'Muzik Thn 6' },
+        { q: 'Apakah fungsi utama pembungkusan (packaging) yang baik bagi sesuatu produk?', options: ['Melindungi produk daripada rosak, memudahkan penyimpanan dan menarik minat pembeli', 'Menyembunyikan tarikh luput', 'Menjadikan barang berat', 'Membazir kertas'], answer: 0, explanation: 'Reka bentuk pembungkusan menggabungkan fungsi perlindungan dan daya tarikan grafik.', ref: 'PSV Thn 6' },
+        { q: 'Apakah kepentingan memelihara seni kraf dan muzik warisan negara?', options: ['Supaya identiti budaya bangsa tidak pupus dan terus dikenali generasi muda', 'Kerana tiada teknologi moden', 'Untuk simpanan dalam stor sahaja', 'Tiada kepentingan'], answer: 0, explanation: 'Warisan seni mencerminkan jati diri dan tamadun bangsa Malaysia.', ref: 'PSV Thn 6' },
+      ],
+    },
+  },
+
+  tmk: {
+    1: {
+      topic: 'Mengenal Peranti Digital & Keselamatan Asas',
+      ref: 'Asas Literasi Digital Sekolah Rendah Thn 1',
+      questions: [
+        { q: 'Manakah antara berikut merupakan peranti komputer?', options: ['Komputer riba (Laptop) dan Tablet', 'Peti sejuk', 'Basikal', 'Payung'], answer: 0, explanation: 'Komputer riba, tablet dan telefon pintar ialah peranti digital.', ref: 'Literasi Digital Thn 1' },
+        { q: 'Apakah fungsi tetikus (Mouse) pada komputer?', options: ['Menggerakkan penunjuk (cursor) dan memilih ikon di skrin', 'Mencetak kertas', 'Mengeluarkan bunyi muzik', 'Membekalkan elektrik'], answer: 0, explanation: 'Tetikus ialah peranti input untuk mengawal penunjuk pada skrin.', ref: 'Literasi Digital Thn 1' },
+        { q: 'Apakah fungsi papan kekunci (Keyboard)?', options: ['Memaparkan gambar', 'Menaip huruf, nombor dan simbol ke dalam komputer', 'Menyejukkan komputer', 'Mengambil gambar'], answer: 1, explanation: 'Papan kekunci digunakan untuk memasukkan teks dan arahan.', ref: 'Literasi Digital Thn 1' },
+        { q: 'Mengapakah kita dilarang makan atau minum berhampiran komputer?', options: ['Air yang tumpah boleh merosakkan komponen elektrik dan menyebabkan litar pintas', 'Komputer akan menjadi lapar', 'Makanan menjadi sejuk', 'Tiada kesan'], answer: 0, explanation: 'Menjaga kebersihan dan keselamatan makmal komputer sangat penting.', ref: 'Literasi Digital Thn 1' },
+        { q: 'Apakah nama bahagian komputer yang memaparkan gambar dan teks?', options: ['Monitor / Skrin', 'Pencetak', 'Pembesar suara', 'Tetikus'], answer: 0, explanation: 'Monitor ialah peranti output paparan visual.', ref: 'Literasi Digital Thn 1' },
+        { q: 'Berapakah masa skrin yang sihat bagi kanak-kanak setiap hari?', options: ['18 jam sehari', 'Seimbang dan terkawal dengan rehat mata, tidak mengganggu waktu belajar dan tidur', 'Sepanjang malam', 'Tiada had'], answer: 1, explanation: 'Penggunaan peranti secara seimbang menjaga kesihatan mata dan tubuh.', ref: 'Literasi Digital Thn 1' },
+      ],
+    },
+    2: {
+      topic: 'Perkakasan Input/Output & Etika Digital',
+      ref: 'Asas Literasi Digital Sekolah Rendah Thn 2',
+      questions: [
+        { q: 'Apakah fungsi Pencetak (Printer)?', options: ['Menaip huruf', 'Mencetak dokumen atau gambar daripada komputer ke atas kertas', 'Mengimbas jari', 'Menyimpan fail'], answer: 1, explanation: 'Pencetak ialah peranti output cetakan.', ref: 'Literasi Digital Thn 2' },
+        { q: 'Apakah fungsi Pembesar Suara (Speaker)?', options: ['Mengeluarkan bunyi atau audio daripada komputer', 'Mengambil video', 'Menaip nombor', 'Menutup skrin'], answer: 0, explanation: 'Pembesar suara mengeluarkan output bunyi.', ref: 'Literasi Digital Thn 2' },
+        { q: 'Apakah peraturan keselamatan paling penting ketika menggunakan internet?', options: ['Jangan berkongsi kata laluan, alamat rumah atau nombor telefon kepada orang asing', 'Kongsikan kata laluan dengan semua orang', 'Klik semua iklan hadiah percuma', 'Berjumpa orang asing dari internet'], answer: 0, explanation: 'Maklumat peribadi mesti dirahsiakan daripada orang yang tidak dikenali.', ref: 'Literasi Digital Thn 2' },
+        { q: 'Ikon "Tong Sampah" (Recycle Bin / Trash) pada komputer digunakan untuk:', options: ['Menyimpan gambar keluarga', 'Menampung sementara fail yang telah dipadam', 'Melayari internet', 'Menulis karangan'], answer: 1, explanation: 'Fail yang dipadam masuk ke Recycle Bin sebelum dipadam kekal.', ref: 'Literasi Digital Thn 2' },
+        { q: 'Apakah fungsi "Save" (Simpan) semasa membuat tugasan di komputer?', options: ['Memadam kerja', 'Menyimpan hasil kerja supaya tidak hilang apabila komputer ditutup', 'Mencetak kertas', 'Menukar warna skrin'], answer: 1, explanation: 'Sentiasa simpan fail sebelum menutup aplikasi.', ref: 'Literasi Digital Thn 2' },
+        { q: 'Apakah sikap yang betul jika ternampak kandungan pelik atau menakutkan di skrin?', options: ['Tutup skrin dan beritahu ibu bapa atau guru dengan segera', 'Terus menontonnya', 'Kongsikan kepada kawan', 'Diam sahaja'], answer: 0, explanation: 'Ibu bapa dan guru dapat membantu menapis kandungan berbahaya.', ref: 'Literasi Digital Thn 2' },
+      ],
+    },
+    3: {
+      topic: 'Perisian Produktiviti & Pemikiran Komputasional Asas',
+      ref: 'Asas Literasi Digital Sekolah Rendah Thn 3',
+      questions: [
+        { q: 'Apakah jenis perisian yang sesuai untuk menaip karangan atau surat?', options: ['Pemproses Kata (seperti Microsoft Word / Google Docs)', 'Aplikasi Kalkulator', 'Permainan lumba kereta', 'Kamera'], answer: 0, explanation: 'Pemproses kata memudahkan penulisan, penyuntingan dan pemformatan teks.', ref: 'Literasi Digital Thn 3' },
+        { q: 'Apakah jenis perisian yang digunakan untuk membuat slaid pembentangan di dalam kelas?', options: ['Perisian Persembahan (seperti PowerPoint / Google Slides)', 'Paint sahaja', 'Jam penggera', 'Peta'], answer: 0, explanation: 'Slaid pembentangan menggabungkan teks, gambar dan animasi ringkas.', ref: 'Literasi Digital Thn 3' },
+        { q: 'Apakah maksud "Algoritma" dalam bahasa mudah?', options: ['Satu urutan langkah yang tersusun untuk menyelesaikan sesuatu masalah (seperti resipi memasak)', 'Nama sebuah negara', 'Kerosakan komputer', 'Jenama telefon'], answer: 0, explanation: 'Algoritma ialah langkah demi langkah yang jelas untuk mencapai matlamat.', ref: 'Literasi Digital Thn 3' },
+        { q: 'Apakah maksud "Buli Siber" (Cyberbullying)?', options: ['Membantu rakan belajar dalam talian', 'Perbuatan mengejek, mengugut atau menyakiti hati orang lain melalui internet atau media sosial', 'Bermain catur dalam talian', 'Menghantar ucapan hari lahir'], answer: 1, explanation: 'Buli siber adalah perbuatan salah yang perlu dilaporkan dan dielakkan.', ref: 'Literasi Digital Thn 3' },
+        { q: 'Apakah gabungan kekunci pantas (Shortcut) untuk menyalin teks (Copy) pada Windows?', options: ['Ctrl + P', 'Ctrl + C', 'Ctrl + Z', 'Ctrl + X'], answer: 1, explanation: 'Ctrl + C (Copy), Ctrl + V (Paste), Ctrl + Z (Undo).', ref: 'Literasi Digital Thn 3' },
+        { q: 'Apakah fungsi kekunci "Undo" (Ctrl + Z)?', options: ['Membatalkan tindakan terakhir yang baru dilakukan', 'Memadam seluruh komputer', 'Membuka internet', 'Mematikan komputer'], answer: 0, explanation: 'Undo sangat berguna jika tersilap memadam teks atau gambar.', ref: 'Literasi Digital Thn 3' },
+      ],
+    },
+    4: {
+      topic: 'Dunia Komputer, Jenis Perisian & Keselamatan Data',
+      ref: 'Buku Teks TMK Thn 4 (DBP)',
+      questions: [
+        { q: 'Apakah dua komponen utama yang membentuk sebuah sistem komputer?', options: ['Perkakasan (Hardware) dan Perisian (Software)', 'Meja dan Kerusi', 'Kertas dan Dakwat', 'Bateri dan Mentol'], answer: 0, explanation: 'Perkakasan ialah komponen fizikal yang boleh disentuh, manakala perisian ialah program yang mengarahkannya.', ref: 'TMK Thn 4 (DBP)' },
+        { q: 'Manakah antara berikut ialah Sistem Pengoperasian (Operating System)?', options: ['Windows, macOS, Android dan iOS', 'Tetikus', 'Papan kekunci', 'Pemacu kilat USB'], answer: 0, explanation: 'Sistem pengoperasian menguruskan keseluruhan perkakasan dan aplikasi komputer.', ref: 'TMK Thn 4 (DBP)' },
+        { q: 'Apakah kegunaan perisian Hamparan Elektronik (seperti Microsoft Excel / Google Sheets)?', options: ['Mengira data nombor, membuat jadual dan membina carta', 'Melukis komik', 'Menyunting video', 'Memainkan lagu'], answer: 0, explanation: 'Hamparan elektronik sesuai untuk pengiraan automatik dan graf.', ref: 'TMK Thn 4 (DBP)' },
+        { q: 'Apakah fungsi perisian Antivirus?', options: ['Melindungi komputer daripada perisian hasad (virus, trojan, malware)', 'Mempercepatkan pencetak', 'Menukar warna papan kekunci', 'Menghasilkan muzik'], answer: 0, explanation: 'Antivirus mengimbas dan membuang ancaman virus komputer.', ref: 'TMK Thn 4 (DBP)' },
+        { q: 'Apakah unit ukuran storan data yang lebih besar daripada Megabait (MB)?', options: ['Bait (Byte)', 'Kilobait (KB)', 'Gigabait (GB) dan Terabait (TB)', 'Bit'], answer: 2, explanation: 'Susunan: Bit -> Byte -> KB -> MB -> GB -> TB.', ref: 'TMK Thn 4 (DBP)' },
+        { q: 'Manakah antara berikut ciri kata laluan (password) yang kuat dan selamat?', options: ['123456', 'password', 'Gabungan huruf besar, huruf kecil, nombor dan simbol (cth: K@fa2026!)', 'Tarikh lahir sendiri'], answer: 2, explanation: 'Kata laluan yang panjang dan bercampur sukar diteka oleh penggodam.', ref: 'TMK Thn 4 (DBP)' },
+      ],
+    },
+    5: {
+      topic: 'Rangkaian Komputer, Internet & Pangkalan Data',
+      ref: 'Buku Teks TMK Thn 5 (DBP)',
+      questions: [
+        { q: 'Apakah maksud "Rangkaian Komputer"?', options: ['Dua atau lebih komputer yang disambungkan untuk berkongsi data dan sumber (seperti pencetak/internet)', 'Sebuah komputer yang rosak', 'Papan kekunci tanpa wayar', 'Skrin besar'], answer: 0, explanation: 'Rangkaian membolehkan perkongsian maklumat antara peranti.', ref: 'TMK Thn 5 (DBP)' },
+        { q: 'Apakah perbezaan rangkaian berwayar dan tanpa wayar (Wi-Fi)?', options: ['Rangkaian tanpa wayar menggunakan gelombang radio (Wi-Fi/Bluetooth) tanpa kabel fizikal', 'Wi-Fi menggunakan tali', 'Kabel lebih mudah dibawa ke mana-mana', 'Tiada perbezaan'], answer: 0, explanation: 'Wi-Fi memudahkan sambungan telefon dan komputer riba tanpa kabel.', ref: 'TMK Thn 5 (DBP)' },
+        { q: 'Apakah fungsi pelayar web (Web Browser) seperti Chrome atau Safari?', options: ['Mengakses, memaparkan dan melayari laman web di internet', 'Membasuh skrin', 'Menyimpan air', 'Mencetak gambar sahaja'], answer: 0, explanation: 'Pelayar web memaparkan halaman HTML daripada pelayan web.', ref: 'TMK Thn 5 (DBP)' },
+        { q: 'Apakah fungsi Enjin Carian (Search Engine) seperti Google?', options: ['Mencari maklumat, laman web, gambar dan video berdasarkan kata kunci di internet', 'Menghantar surat pos', 'Menyunting audio', 'Menukar bateri'], answer: 0, explanation: 'Enjin carian mengindeks jutaan laman web untuk carian pantas.', ref: 'TMK Thn 5 (DBP)' },
+        { q: 'Apakah maksud "Pangkalan Data" (Database)?', options: ['Koleksi data yang disusun secara teratur dalam jadual (rekod dan medan) untuk carian mudah', 'Kertas lukisan kosong', 'Lagu MP3', 'Permainan papan'], answer: 0, explanation: 'Contoh pangkalan data ialah sistem rekod murid dan buku perpustakaan.', ref: 'TMK Thn 5 (DBP)' },
+        { q: 'Apakah maksud akronim "URL"?', options: ['Uniform Resource Locator (alamat unik sesuatu laman web di internet)', 'Universal Radio Line', 'User Reading List', 'Unit Rangkaian Luar'], answer: 0, explanation: 'Contoh URL ialah https://farithadnan-cloud.github.io/kafa_jakim/.', ref: 'TMK Thn 5 (DBP)' },
+      ],
+    },
+    6: {
+      topic: 'Pengaturcaraan Asas, Carta Alir & Etika Siber',
+      ref: 'Buku Teks TMK Thn 6 (DBP)',
+      questions: [
+        { q: 'Apakah tujuan "Carta Alir" (Flowchart) dalam pengaturcaraan?', options: ['Memaparkan aliran langkah algoritma secara visual menggunakan simbol piawai', 'Melukis peta dunia', 'Menghias kelas', 'Mengira harga barang'], answer: 0, explanation: 'Carta alir membantu pengaturcara merancang logik atur cara sebelum menulis kod.', ref: 'TMK Thn 6 (DBP)' },
+        { q: 'Dalam Carta Alir, simbol berbentuk Berlian / Rombus digunakan untuk mewakili apa?', options: ['Mula / Tamat', 'Proses', 'Pilihan / Keputusan (Ya atau Tidak)', 'Input / Output'], answer: 2, explanation: 'Bentuk berlian mewakili syarat atau keputusan bercabang (If / Else).', ref: 'TMK Thn 6 (DBP)' },
+        { q: 'Dalam Carta Alir, simbol berbentuk Bujur (Terminal) digunakan untuk:', options: ['Mula dan Tamat atur cara', 'Pengiraan matematik', 'Keputusan', 'Cetakan'], answer: 0, explanation: 'Bentuk bujur menandakan titik permulaan dan pengakhiran.', ref: 'TMK Thn 6 (DBP)' },
+        { q: 'Apakah contoh bahasa pengaturcaraan visual berasaskan blok yang popular untuk murid sekolah rendah?', options: ['Scratch', 'Mesin taip', 'Kalkulator', 'Kamera'], answer: 0, explanation: 'Scratch membolehkan murid membina animasi dan permainan dengan menyusun blok kod.', ref: 'TMK Thn 6 (DBP)' },
+        { q: 'Apakah maksud "Gelung" (Loop / Repeat) dalam pengaturcaraan?', options: ['Struktur kawalan yang mengulang arahan tertentu secara berulang kali', 'Memadam semua kod', 'Memberhentikan komputer', 'Menukar nama fail'], answer: 0, explanation: 'Gelung menjimatkan masa daripada menulis arahan yang sama berulang kali.', ref: 'TMK Thn 6 (DBP)' },
+        { q: 'Apakah maksud "Nyahpepijat" (Debugging)?', options: ['Mengesan dan membaiki ralat (kesilapan) di dalam kod atur cara', 'Menghalau serangga dari bilik', 'Menutup aplikasi', 'Memformat cakera keras'], answer: 0, explanation: 'Debugging memastikan atur cara berjalan lancar mengikut kehendak kita.', ref: 'TMK Thn 6 (DBP)' },
+      ],
+    },
+  },
+};
+
+export function getKssrSubjectsForYear(year) {
+  return KSSR_SUBJECTS.map((subject) => {
+    const yearData = KSSR_BANK[subject.id]?.[year] || {
+      topic: subject.description,
+      ref: subject.upkkNote,
+      questions: [],
+    };
+    return {
+      ...subject,
+      year,
+      topic: yearData.topic,
+      ref: yearData.ref,
+      questionCount: yearData.questions.length,
+    };
+  });
+}
+
+export function getKssrQuizData(year, subjectId) {
+  const subject = KSSR_SUBJECTS.find((s) => s.id === subjectId);
+  const yearData = KSSR_BANK[subjectId]?.[year];
+  if (!subject || !yearData) return null;
+  return {
+    subject,
+    year,
+    topic: yearData.topic,
+    ref: yearData.ref,
+    questions: yearData.questions,
+  };
+}

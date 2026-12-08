@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, RotateCcw, X, XCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, RotateCcw, X, XCircle } from 'lucide-react';
 import { getQuizData } from '../data';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-export default function ActiveQuiz({ year, subjectId, onExit, onFinish }) {
-  const quiz = getQuizData(year, subjectId);
+export default function ActiveQuiz({ year, subjectId, syllabus = 'jais', onExit, onFinish }) {
+  const quiz = getQuizData(year, subjectId, syllabus);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);
@@ -30,6 +30,7 @@ export default function ActiveQuiz({ year, subjectId, onExit, onFinish }) {
   const currentXp = correctCount * 10;
   const currentQuestion = quiz.questions[index];
   const isCorrect = selected === currentQuestion.answer;
+  const questionRef = currentQuestion.ref || quiz.ref;
 
   const handleCheck = () => {
     if (selected === null || checked) return;
@@ -49,6 +50,7 @@ export default function ActiveQuiz({ year, subjectId, onExit, onFinish }) {
       onFinish({
         subjectId: quiz.subject.id,
         subjectName: quiz.subject.shortName,
+        syllabus,
         emoji: quiz.subject.emoji,
         year,
         correct: correctCount,
@@ -76,8 +78,11 @@ export default function ActiveQuiz({ year, subjectId, onExit, onFinish }) {
           <h2 style={{ margin: '0 0 6px', fontSize: 24, fontWeight: 800 }}>
             {accuracy >= 80 ? 'Mumtaz! Syabas!' : accuracy >= 50 ? 'Bagus! Teruskan Usaha!' : 'Cuba Lagi!'}
           </h2>
-          <p style={{ margin: '0 0 20px', color: 'var(--muted)', fontSize: 14 }}>
+          <p style={{ margin: '0 0 6px', color: 'var(--muted)', fontSize: 14 }}>
             {quiz.subject.name} • Tahun {year}
+          </p>
+          <p style={{ margin: '0 0 20px', color: '#2563eb', fontSize: 12, fontWeight: 700 }}>
+            📚 {quiz.ref}
           </p>
 
           <div
@@ -168,9 +173,24 @@ export default function ActiveQuiz({ year, subjectId, onExit, onFinish }) {
         <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--muted)', marginBottom: 6 }}>
           {quiz.topic}
         </div>
-        <h2 style={{ margin: 0, fontSize: 18, lineHeight: 1.5, fontWeight: 800 }}>
+        <h2 style={{ margin: '0 0 10px', fontSize: 18, lineHeight: 1.5, fontWeight: 800 }}>
           {currentQuestion.q}
         </h2>
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            fontSize: 11,
+            fontWeight: 700,
+            color: '#1d4ed8',
+            background: '#eff6ff',
+            padding: '4px 10px',
+            borderRadius: 999,
+          }}
+        >
+          <BookOpen size={12} /> Rujukan: {questionRef}
+        </div>
       </div>
 
       {/* Options */}
@@ -227,9 +247,12 @@ export default function ActiveQuiz({ year, subjectId, onExit, onFinish }) {
               Jawapan betul: {LETTERS[currentQuestion.answer]}. {currentQuestion.options[currentQuestion.answer]}
             </div>
           )}
-          <p style={{ margin: '0 0 14px', fontSize: 13, lineHeight: 1.5 }}>
+          <p style={{ margin: '0 0 8px', fontSize: 13, lineHeight: 1.5 }}>
             {currentQuestion.explanation}
           </p>
+          <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.85, marginBottom: 12 }}>
+            📚 Rujukan: {questionRef}
+          </div>
           <button type="button" className="btn-primary" onClick={handleNext}>
             {index + 1 < total ? 'SETERUSNYA' : 'LIHAT KEPUTUSAN'} <ArrowRight size={18} />
           </button>

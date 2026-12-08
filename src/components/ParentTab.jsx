@@ -1,5 +1,5 @@
 import { RotateCcw, ShieldCheck } from 'lucide-react';
-import { calculateLevel, SUBJECTS, YEARS } from '../data';
+import { calculateLevel, JAIS_SUBJECTS, KSSR_SUBJECTS, YEARS } from '../data';
 
 export default function ParentTab({ profile, onChangeYear, onResetProgress }) {
   const attempts = profile.attempts || [];
@@ -7,6 +7,51 @@ export default function ParentTab({ profile, onChangeYear, onResetProgress }) {
   const totalQuestions = attempts.reduce((acc, item) => acc + item.total, 0);
   const totalCorrect = attempts.reduce((acc, item) => acc + item.correct, 0);
   const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+
+  const renderSubjectList = (title, list) => (
+    <div className="card">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+        <ShieldCheck size={18} color="#2563eb" />
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>{title}</h3>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {list.map((sub) => {
+          const subAttempts = attempts.filter((a) => a.subjectId === sub.id);
+          const subTotal = subAttempts.reduce((acc, a) => acc + a.total, 0);
+          const subCorrect = subAttempts.reduce((acc, a) => acc + a.correct, 0);
+          const pct = subTotal > 0 ? Math.round((subCorrect / subTotal) * 100) : 0;
+
+          return (
+            <div
+              key={sub.id}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '8px 10px',
+                borderRadius: 12,
+                background: '#f8fafc',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span>{sub.emoji}</span>
+                <span style={{ fontSize: 13, fontWeight: 700 }}>{sub.shortName}</span>
+              </div>
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: subTotal > 0 ? '#16a34a' : 'var(--muted)',
+                }}
+              >
+                {subTotal > 0 ? `${pct}% (${subAttempts.length}x)` : 'Belum dicuba'}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -32,7 +77,7 @@ export default function ParentTab({ profile, onChangeYear, onResetProgress }) {
         <div style={{ flex: 1 }}>
           <div style={{ fontWeight: 800, fontSize: 18 }}>{profile.name}</div>
           <div style={{ fontSize: 13, color: 'var(--muted)' }}>
-            Silibus KAFA JAKIM • Tahun {profile.year} • Level {levelInfo.level}
+            KAFA JAIS & KSSR • Tahun {profile.year} • Level {levelInfo.level}
           </div>
         </div>
       </div>
@@ -49,51 +94,8 @@ export default function ParentTab({ profile, onChangeYear, onResetProgress }) {
         </div>
       </div>
 
-      {/* Subject Mastery Overview */}
-      <div className="card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-          <ShieldCheck size={18} color="#2563eb" />
-          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>
-            Liputan 9 Subjek KAFA JAKIM
-          </h3>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {SUBJECTS.map((sub) => {
-            const subAttempts = attempts.filter((a) => a.subjectId === sub.id);
-            const subTotal = subAttempts.reduce((acc, a) => acc + a.total, 0);
-            const subCorrect = subAttempts.reduce((acc, a) => acc + a.correct, 0);
-            const pct = subTotal > 0 ? Math.round((subCorrect / subTotal) * 100) : 0;
-
-            return (
-              <div
-                key={sub.id}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '8px 10px',
-                  borderRadius: 12,
-                  background: '#f8fafc',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span>{sub.emoji}</span>
-                  <span style={{ fontSize: 13, fontWeight: 700 }}>{sub.shortName}</span>
-                </div>
-                <span
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: subTotal > 0 ? '#16a34a' : 'var(--muted)',
-                  }}
-                >
-                  {subTotal > 0 ? `${pct}% (${subAttempts.length}x)` : 'Belum dicuba'}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      {renderSubjectList('Liputan 10 Subjek KAFA JAIS', JAIS_SUBJECTS)}
+      {renderSubjectList('Liputan 8 Subjek Sekolah Rendah (KSSR)', KSSR_SUBJECTS)}
 
       {/* Change Year */}
       <div className="card">

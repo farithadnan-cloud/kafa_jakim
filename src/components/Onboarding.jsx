@@ -25,7 +25,7 @@ export default function Onboarding({ onComplete }) {
       <div className="card" style={{ padding: '28px 22px', textAlign: 'center' }}>
         <div style={{ marginBottom: 14 }}>
           <span className="jakim-badge">
-            <Sparkles size={14} /> Silibus Rasmi KAFA JAKIM
+            <Sparkles size={14} /> KAFA JAIS & Sekolah Rendah (KSSR)
           </span>
         </div>
 
@@ -39,9 +39,11 @@ export default function Onboarding({ onComplete }) {
               Assalamualaikum!
             </h1>
             <p style={{ margin: '0 0 22px', color: 'var(--muted)', fontSize: 15 }}>
-              Selamat datang ke Aplikasi Pembelajaran KAFA JAKIM. Siapa nama anda?
+              Selamat datang ke Aplikasi Pembelajaran KAFA JAIS & Sekolah Rendah. Siapa nama anda?
             </p>
             <input
+              id="student-name"
+              name="studentName"
               type="text"
               placeholder="Masukkan nama anda"
               value={name}
@@ -69,7 +71,7 @@ export default function Onboarding({ onComplete }) {
               Hai, {name.trim()}!
             </h1>
             <p style={{ margin: '0 0 20px', color: 'var(--muted)', fontSize: 15 }}>
-              Anda di tahun berapa sekarang? (Tahun 5 termasuk persediaan UPKK)
+              Anda di tahun berapa sekarang? (Thn 5: UPKK • Thn 6: PSRA)
             </p>
             <div
               style={{
@@ -102,7 +104,7 @@ export default function Onboarding({ onComplete }) {
                   >
                     <span style={{ fontSize: 20, fontWeight: 800 }}>{item.year}</span>
                     <span style={{ fontSize: 11, fontWeight: 700, color: active ? '#15803d' : 'var(--muted)' }}>
-                      {item.isUpkk ? 'UPKK' : item.stage}
+                      {item.isUpkk ? 'UPKK' : item.isPsra ? 'PSRA' : item.stage}
                     </span>
                   </button>
                 );
